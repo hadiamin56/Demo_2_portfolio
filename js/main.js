@@ -1,5 +1,5 @@
 import { esc, $, profileId, link, homeUrl } from './lib/util.js';
-import { header, footer, demoBarFor, initChrome, initReveal, initCursor, initLightbox, initCompare, films, initFilms, contact, initForm } from './lib/ui.js';
+import { header, footer, demoBarFor, initChrome, initReveal, initLightbox, initCompare, films, initFilms, contact, initForm } from './lib/ui.js';
 import * as S from './lib/sections.js';
 import { caseStudy } from './lib/case.js';
 
@@ -37,5 +37,5 @@ if (page === 'home') {
   }
 }
 document.documentElement.classList.add('ready');
-initChrome(); initReveal(); initCursor(); initLightbox();
+initChrome(); initReveal(); initLightbox();
 if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());

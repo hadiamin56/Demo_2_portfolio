@@ -1,7 +1,7 @@
 import { esc, img, arrow, projectUrl, homeUrl } from './util.js';
 
 const lines = (arr) => arr.map((l, i) => `<span class="ln"><span style="--i:${i}">${esc(l)}</span></span>`).join('');
-const ctas = (d, h) => `<div class="cta"><a class="btn btn--lg" href="#work" data-cursor="Explore">${esc(h.cta.primary)} ${arrow}</a><a class="btn btn--ghost btn--lg" href="#contact">${esc(h.cta.secondary)}</a></div>`;
+const ctas = (d, h) => `<div class="cta"><a class="btn btn--lg" href="#work">${esc(h.cta.primary)} ${arrow}</a><a class="btn btn--ghost btn--lg" href="#contact">${esc(h.cta.secondary)}</a></div>`;
 const facts = h => `<ul class="facts">${h.facts.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`;
 
 export function hero(d) {
@@ -9,6 +9,10 @@ export function hero(d) {
   const fig = (cls = '', sizes = '100vw') => `<figure class="hero__fig ${cls}">${img(h.image, h.alt, { eager: true, sizes, w: 1600 })}<figcaption>${esc(h.caption)}</figcaption></figure>`;
   const common = `<p class="eyebrow">${esc(h.kicker)}</p>`;
   switch (h.variant) {
+    case 'plate': return `<section class="hero hero--plate" id="top"><div class="wrap"><div class="plate__top"><span>${esc(h.kicker)}</span><span>${esc(h.caption)}</span></div>
+      <figure class="plate__fig">${img(h.image, h.alt, { eager: true, sizes: '(min-width:900px) 82vw, 100vw', w: 1800 })}</figure>
+      <h1 class="plate__name ln"><span style="--i:0">${esc(b.name)}</span></h1>
+      <div class="plate__cols"><p class="hero__st">${esc(h.headline.join(' '))}</p><p class="hero__intro">${esc(h.intro)}</p>${ctas(d, h)}</div></div></section>`;
     case 'cinema': return `<section class="hero hero--cinema" id="top"><figure class="hero__bg">${img(h.image, h.alt, { eager: true, sizes: '100vw', w: 1800 })}</figure><div class="hero__shade"></div>
       <div class="wrap hero__in"><p class="eyebrow">${esc(h.kicker)}</p><h1 class="hero__h">${lines(h.headline)}</h1>
       <div class="hero__row"><div><p class="hero__st">${esc(h.statement)}</p>${ctas(d, h)}</div>${facts(h)}</div></div><span class="hero__cap">${esc(h.caption)}</span></section>`;
@@ -37,13 +41,13 @@ export function work(d) {
   const head = `<header class="sec__head wrap rv"><p class="eyebrow">Selected work</p><h2 class="h2" id="work-h">${d.projects.length} projects, each with its own story.</h2></header>`;
   let body = '';
   if (L === 'gallery') {
-    body = `<div class="wrap"><div class="mosaic">${P.map((p, i) => `<a class="mo mo--${i % 4}" href="${projectUrl(p)}" data-cursor="View"><figure class="imgr">${img(p.cover, p.alt, { sizes: '(min-width:900px) 60vw, 100vw' })}</figure><div class="mo__cap"><span>${p.n}</span><strong>${esc(p.title)}</strong><em>${esc(p.location)} · ${esc(p.year)}</em></div></a>`).join('')}</div></div>`;
+    body = `<div class="wrap"><div class="mosaic">${P.map((p, i) => `<a class="mo mo--${i % 4}" href="${projectUrl(p)}"><figure class="imgr">${img(p.cover, p.alt, { sizes: '(min-width:900px) 60vw, 100vw' })}</figure><div class="mo__cap"><span>${p.n}</span><strong>${esc(p.title)}</strong><em>${esc(p.location)} · ${esc(p.year)}</em></div></a>`).join('')}</div></div>`;
   } else if (L === 'index') {
-    body = `<div class="wrap"><ol class="ix">${P.map(p => `<li><a class="ix__row rv" href="${projectUrl(p)}" data-prev="${esc(p.cover)}" data-cursor="View"><span class="ix__n">${p.n}</span><span class="ix__th">${img(p.cover, '', { sizes: '96px' })}</span><span class="ix__t"><strong>${esc(p.title)}</strong><em>${esc(p.summary)}</em></span><span class="ix__m">${esc(p.type)}</span><span class="ix__m">${esc(p.location)}</span><span class="ix__y">${esc(p.year)}</span><span class="ix__a">${arrow}</span></a></li>`).join('')}</ol></div><div class="ixprev" id="ixprev" aria-hidden="true"></div>`;
+    body = `<div class="wrap"><ol class="ix">${P.map(p => `<li><a class="ix__row rv" href="${projectUrl(p)}" data-prev="${esc(p.cover)}"><span class="ix__n">${p.n}</span><span class="ix__th">${img(p.cover, '', { sizes: '96px' })}</span><span class="ix__t"><strong>${esc(p.title)}</strong><em>${esc(p.summary)}</em></span><span class="ix__m">${esc(p.type)}</span><span class="ix__m">${esc(p.location)}</span><span class="ix__y">${esc(p.year)}</span><span class="ix__a">${arrow}</span></a></li>`).join('')}</ol></div><div class="ixprev" id="ixprev" aria-hidden="true"></div>`;
   } else {
     body = P.map(p => {
       const sec = p.gallery[0] ? `<figure class="wk__img2 imgr">${img(p.gallery[0].id, '', { sizes: '(min-width:900px) 24vw, 0px' })}</figure>` : '';
-      return `<article class="wk wk--${p.layout}" id="p-${p.slug}"><a class="wk__link" href="${projectUrl(p)}" data-cursor="View project" aria-label="${esc(p.title)} — view case study">
+      return `<article class="wk wk--${p.layout}" id="p-${p.slug}"><a class="wk__link" href="${projectUrl(p)}" aria-label="${esc(p.title)} — view case study">
         <span class="wk__n">${p.n}</span>
         <figure class="wk__img imgr">${img(p.cover, p.alt, { sizes: p.layout === 'wide' ? '100vw' : '(min-width:900px) 55vw, 100vw' })}</figure>
         <div class="wk__txt"><h3 class="wk__t">${esc(p.title)}</h3><p class="wk__sum">${esc(p.summary)}</p>${meta(p)}<ul class="tags">${p.scope.map(s => `<li>${esc(s)}</li>`).join('')}</ul><span class="more">Read the case study ${arrow}</span></div>${sec}

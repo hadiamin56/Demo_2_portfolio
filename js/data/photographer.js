@@ -5,9 +5,9 @@ export default {
   seo: { title: 'Noor Halvorsen — Landscape & Travel Photographer', description: 'Large-format landscape photography, expedition stories and editorial commissions from the high north and beyond.' },
   sections: ['hero', 'work', 'films', 'about', 'services', 'trust', 'contact'],
   workLayout: 'gallery',
-  hero: { variant: 'cinema', kicker: 'Landscape · Expedition · Editorial', headline: ['Where the', 'light goes', 'quiet.'], statement: 'Patient photography of places that still feel unfinished.',
+  hero: { variant: 'plate', kicker: 'Landscape · Expedition · Editorial', headline: ['Where the', 'light goes', 'quiet.'], statement: 'Patient photography of places that still feel unfinished.',
     intro: 'Noor Halvorsen photographs mountains, coastlines and the long hours between. Commissioned by outdoor brands, magazines and tourism boards across 40 countries.',
-    image: '1506905925346-21bda4d32df4', alt: 'Snow-capped peak rising above a sea of cloud at sunrise', caption: 'Above the cloud line, Lofoten — 2025',
+    image: '1470071459604-3b5ec3a7fe05', alt: 'Green cliffs and cloud at sunset', caption: 'Above the cloud line, Lofoten — 2025',
     cta: { primary: 'View the work', secondary: 'Book a commission' }, facts: [['Based', 'Tromsø, NO'], ['Available', 'Autumn 2027'], ['Countries shot', '40+']] },
   stats: [{ v: 13, l: 'Years behind the lens' }, { v: 40, l: 'Countries photographed' }, { v: 120, l: 'Published stories' }, { v: 7, l: 'Exhibitions' }],
   projects: [

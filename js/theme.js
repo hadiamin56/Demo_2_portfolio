@@ -3,14 +3,14 @@
 (function () {
   var THEMES = {
     architect: {
-      fonts: 'family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500',
-      vars: { '--bg':'#ece7dd','--bg2':'#e2dccf','--ink':'#191714','--mute':'#6d675c','--line':'rgba(25,23,20,.18)','--accent':'#c2411b','--accent-ink':'#fff','--card':'#f5f1e9',
-        '--f-display':"'Instrument Serif', Georgia, serif",'--f-body':"'Hanken Grotesk', system-ui, sans-serif",'--f-mono':"'DM Mono', ui-monospace, monospace",'--d-weight':'400','--d-case':'none','--d-track':'-.025em','--d-lead':'.9','--radius':'0px' }
+      fonts: 'family=Familjen+Grotesk:wght@400..700&family=Hanken+Grotesk:wght@300;400;500;600',
+      vars: { '--bg':'#e9e6df','--bg2':'#dcd8ce','--ink':'#14130f','--mute':'#6a665c','--line':'rgba(20,19,15,.18)','--accent':'#ff5a1f','--accent-ink':'#14130f','--card':'#f3f1ec',
+        '--f-display':"'Familjen Grotesk', system-ui, sans-serif",'--f-body':"'Hanken Grotesk', system-ui, sans-serif",'--f-mono':"'Hanken Grotesk', system-ui, sans-serif",'--d-weight':'500','--d-case':'none','--d-track':'-.045em','--d-lead':'.9','--radius':'0px' }
     },
     photographer: {
-      fonts: 'family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&family=DM+Mono:wght@400',
-      vars: { '--bg':'#10100e','--bg2':'#191916','--ink':'#ece8df','--mute':'#9a958a','--line':'rgba(236,232,223,.18)','--accent':'#d8c29a','--accent-ink':'#10100e','--card':'#1a1a17',
-        '--f-display':"'Cormorant Garamond', Georgia, serif",'--f-body':"'Manrope', system-ui, sans-serif",'--f-mono':"'DM Mono', ui-monospace, monospace",'--d-weight':'300','--d-case':'none','--d-track':'-.02em','--d-lead':'.92','--radius':'0px' }
+      fonts: 'family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500',
+      vars: { '--bg':'#f1efea','--bg2':'#e4e1da','--ink':'#121212','--mute':'#76726a','--line':'rgba(18,18,18,.16)','--accent':'#e03a1e','--accent-ink':'#fff','--card':'#f8f7f4',
+        '--f-display':"'Schibsted Grotesk', system-ui, sans-serif",'--f-body':"'Schibsted Grotesk', system-ui, sans-serif",'--f-mono':"'JetBrains Mono', ui-monospace, monospace",'--d-weight':'500','--d-case':'none','--d-track':'-.05em','--d-lead':'.92','--radius':'0px' }
     },
     engineer: {
       fonts: 'family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Archivo+Narrow:wght@400;500',
@@ -18,14 +18,14 @@
         '--f-display':"'Archivo', system-ui, sans-serif",'--f-body':"'Archivo', system-ui, sans-serif",'--f-mono':"'IBM Plex Mono', ui-monospace, monospace",'--d-weight':'700','--d-case':'uppercase','--d-track':'-.03em','--d-lead':'.9','--radius':'0px' }
     },
     contractor: {
-      fonts: 'family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400',
-      vars: { '--bg':'#efe9dd','--bg2':'#e3dccb','--ink':'#1e1d1b','--mute':'#6a665c','--line':'rgba(30,29,27,.2)','--accent':'#e4572e','--accent-ink':'#fff','--card':'#f6f2e9',
-        '--f-display':"'Barlow Condensed', Impact, sans-serif",'--f-body':"'Barlow', system-ui, sans-serif",'--f-mono':"'DM Mono', ui-monospace, monospace",'--d-weight':'700','--d-case':'uppercase','--d-track':'-.01em','--d-lead':'.86','--radius':'2px' }
+      fonts: 'family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600&family=DM+Mono:wght@400',
+      vars: { '--bg':'#ebe6dc','--bg2':'#ddd6c8','--ink':'#1b1a17','--mute':'#67635a','--line':'rgba(27,26,23,.2)','--accent':'#e4572e','--accent-ink':'#fff','--card':'#f4f0e7',
+        '--f-display':"'Big Shoulders Display', Impact, sans-serif",'--f-body':"'Barlow', system-ui, sans-serif",'--f-mono':"'DM Mono', ui-monospace, monospace",'--d-weight':'800','--d-case':'uppercase','--d-track':'0','--d-lead':'.88','--radius':'0px' }
     },
     consultant: {
-      fonts: 'family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400',
-      vars: { '--bg':'#f3f1ea','--bg2':'#e7e4d9','--ink':'#112b24','--mute':'#5d6e68','--line':'rgba(17,43,36,.2)','--accent':'#b8892d','--accent-ink':'#112b24','--card':'#faf8f3',
-        '--f-display':"'Newsreader', Georgia, serif",'--f-body':"'Inter Tight', system-ui, sans-serif",'--f-mono':"'DM Mono', ui-monospace, monospace",'--d-weight':'400','--d-case':'none','--d-track':'-.03em','--d-lead':'.95','--radius':'0px' }
+      fonts: 'family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Figtree:wght@400;500;600',
+      vars: { '--bg':'#e8edf3','--bg2':'#d9e0ea','--ink':'#0c1630','--mute':'#59647c','--line':'rgba(12,22,48,.18)','--accent':'#2f46ff','--accent-ink':'#fff','--card':'#f2f5f9',
+        '--f-display':"'Bricolage Grotesque', system-ui, sans-serif",'--f-body':"'Figtree', system-ui, sans-serif",'--f-mono':"'Figtree', system-ui, sans-serif",'--d-weight':'500','--d-case':'none','--d-track':'-.045em','--d-lead':'.95','--radius':'0px' }
     }
   };
   var id = 'architect';

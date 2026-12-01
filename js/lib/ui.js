@@ -140,7 +140,7 @@ export function films(d) {
     </div></section>`;
 }
 function playerFacade(v) {
-  return `<button class="facade" data-play="${esc(v.id)}" data-cursor="Play" aria-label="Play film: ${esc(v.title)}">${img(v.poster, '', { sizes: '(min-width:900px) 62vw, 100vw', cls: 'facade__img' })}<span class="facade__dur">${esc(v.duration)}</span><span class="facade__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`;
+  return `<button class="facade" data-play="${esc(v.id)}" aria-label="Play film: ${esc(v.title)}">${img(v.poster, '', { sizes: '(min-width:900px) 62vw, 100vw', cls: 'facade__img' })}<span class="facade__dur">${esc(v.duration)}</span><span class="facade__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`;
 }
 export function initFilms(d) {
   const root = $('#player'); if (!root) return;
@@ -163,7 +163,7 @@ export function contact(d) {
     <div class="contact__grid">
       <div class="contact__info rv">
         <p class="contact__sub">${esc(c.sub)}</p>
-        <a class="contact__mail" href="mailto:${esc(c.email)}" data-cursor="Email">${esc(c.email)}</a>
+        <a class="contact__mail" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
         <ul class="contact__list">
           <li><span>Call</span><a href="tel:${esc(tel)}">${esc(c.phone)}</a></li>
           <li><span>WhatsApp</span><a href="https://wa.me/${esc(c.whatsapp)}?text=${encodeURIComponent('Hello, I found your portfolio and would like to talk about a project.')}" target="_blank" rel="noopener">Message on WhatsApp</a></li>
