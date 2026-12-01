@@ -1,17 +1,16 @@
-# Demo 2 — Multi-profession portfolio system
+# Noor Halvorsen — photographer portfolio (demo)
 
-A data-driven, build-free portfolio template (vanilla ES modules). One architecture, five visual personalities:
-Architect (default), Photographer, Civil engineer, Contractor, Consultant.
+A simple, fast, multipage portfolio for a photographer. No build step.
 
-**Run:** `python3 -m http.server 8000` then open `http://localhost:8000/`. Switch professions with the bar at the top, or `?profile=photographer` etc.
-Also works on GitHub Pages / any static host.
+Pages: `index.html` (intro) · `work.html` (photo gallery + filters + lightbox) · `videos.html` (YouTube) · `about.html` (skills, type of work) · `clients.html` + `client.html` (clients and client work) · `contact.html` (details, form, WhatsApp).
 
-## Adapt for a client
-- `js/data/<profile>.js` — all content: brand, hero, projects (case studies), films, about, services, trust, contact.
-- `js/theme.js` — colours, fonts and type behaviour per profile.
-- Project `caseType`: `editorial` | `technical` | `gallery`; `layout`: `wide | split | tall | stack`; home `workLayout`: `editorial | gallery | index`; hero `variant`: `editorial | cinema | spec | proof | statement`.
-- **Films:** set a YouTube video `id` and a `poster` image. Videos load via a lightweight facade (youtube-nocookie iframe only after click). The demo IDs are placeholders — replace with real videos.
-- **Contact form:** set `contact.formEndpoint` (e.g. a Formspree URL) to post directly; otherwise it opens a prefilled `mailto:`.
-- Images are Unsplash photos referenced by ID (`imgUrl` in `js/lib/util.js`); swap for client photography.
+Run: `python3 -m http.server 8000` and open http://localhost:8000/ (or host on any static host / GitHub Pages).
 
-All names, testimonials, awards and licence numbers are fictional demo content.
+## Make it yours — edit `js/data.js`
+- `site`: name, email, phone, **WhatsApp number** (digits only, international format), hours, social links, menu.
+- `intro`, `photos`, `videos`, `skills`, `services`, `clients`, `testimonials`, `work` (client projects).
+- Videos: set `youtube` to a real YouTube video ID. They only load after the visitor presses play. The demo IDs are placeholders.
+- Contact form: "Send on WhatsApp" opens WhatsApp with the message pre-filled; "Send by email" opens a pre-filled email, or posts directly if `site.formEndpoint` is set (Formspree etc.).
+- Photos are Unsplash IDs; replace with the photographer's own images.
+
+All names, clients and testimonials are fictional demo content.
