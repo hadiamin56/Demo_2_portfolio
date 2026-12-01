@@ -485,3 +485,66 @@ html:not(.ready) .rv{opacity:1;transform:none}
 .cs--gallery .cs-h{font-size:clamp(3rem,13vw,12rem);letter-spacing:-.06em;line-height:.86}
 .cs-plate__img{aspect-ratio:4/5;background:var(--bg2)}.cs-plate__img img{width:100%;height:100%;object-fit:cover}
 @media (min-width:900px){.cs-plate__img{aspect-ratio:16/8.6}}
+
+/* ===== Photographer: quiet, minimal gallery ===== */
+[data-profile=photographer]{--gut:clamp(20px,5vw,72px);--max:1240px}
+[data-profile=photographer] .sec{padding-block:clamp(72px,10vw,150px)}
+[data-profile=photographer] .h2,[data-profile=photographer] .about__h{font-size:clamp(1.35rem,2.1vw,1.85rem);font-weight:400;letter-spacing:-.025em;line-height:1.25;max-width:34ch}
+[data-profile=photographer] .sec__head{margin-bottom:clamp(28px,4vw,56px)}
+[data-profile=photographer] .btn{background:transparent;color:var(--ink);border:1px solid var(--ink);font-size:.85rem;min-height:40px;padding:.7em 1.1em}
+[data-profile=photographer] .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-profile=photographer] .hdr__nav{gap:30px}[data-profile=photographer] .hdr__nav a{font-size:.85rem}
+/* hero */
+.hero--quiet{padding:clamp(16px,3vw,48px) 0 clamp(56px,8vw,110px)}
+.quiet__fig{max-width:var(--max);margin-inline:auto;aspect-ratio:4/5;background:var(--bg2)}
+.quiet__fig img{width:100%;height:100%;object-fit:cover}
+.quiet__cap{max-width:var(--max);margin:12px auto 0;display:flex;justify-content:space-between;gap:16px;font:400 .7rem/1.5 var(--f-mono);letter-spacing:.04em;color:var(--mute);text-transform:uppercase}
+.quiet__txt{max-width:var(--max);margin:clamp(40px,6vw,88px) auto 0;display:grid;gap:1.6rem;font-size:.95rem}
+.quiet__txt h1{font:500 1.15rem/1.2 var(--f-body);letter-spacing:-.01em}.quiet__txt h1+p{color:var(--mute)}
+.quiet__txt>p{max-width:42ch;color:var(--mute)}
+.quiet__links{display:flex;gap:22px}.quiet__links a{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;align-self:flex-start}.quiet__links a:hover{color:var(--accent);border-color:var(--accent)}
+@media (min-width:900px){.quiet__fig{aspect-ratio:3/2}.quiet__txt{grid-template-columns:1fr 1.4fr 1fr;gap:4vw;align-items:start}}
+/* work: calm two-column grid */
+[data-profile=photographer] .mosaic{gap:clamp(36px,6vw,88px) clamp(16px,3vw,48px)}
+[data-profile=photographer] .mo figure{aspect-ratio:4/5!important}
+[data-profile=photographer] .mo__cap{padding-top:12px;gap:2px 14px}
+[data-profile=photographer] .mo__cap strong{font:500 .95rem/1.3 var(--f-body);letter-spacing:-.005em}
+[data-profile=photographer] .mo__cap span,[data-profile=photographer] .mo__cap em{font:400 .7rem var(--f-mono);letter-spacing:.04em}
+@media (min-width:900px){[data-profile=photographer] .mosaic{grid-template-columns:1fr 1fr;max-width:var(--max);margin-inline:auto}[data-profile=photographer] .mo{grid-column:auto!important;margin:0!important}[data-profile=photographer] .mo:nth-child(even){margin-top:7vw!important}}
+/* sections */
+[data-profile=photographer] .about__h{max-width:30ch}
+[data-profile=photographer] .lede{font-size:1.05rem;line-height:1.65}
+[data-profile=photographer] .about__phil h4{font-size:1.1rem;font-weight:500;letter-spacing:-.01em}
+[data-profile=photographer] .tl time{font:500 .85rem var(--f-mono);letter-spacing:0}
+[data-profile=photographer] .exp{font-size:1.05rem;letter-spacing:-.01em}
+[data-profile=photographer] .svc__t{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:500;letter-spacing:-.02em}
+[data-profile=photographer] .svc__btn:hover .svc__t{transform:none}
+[data-profile=photographer] .clients{font-size:1.05rem;font-weight:500;letter-spacing:-.01em;gap:.4rem 2rem;border:0;padding-block:0;color:var(--mute)}
+[data-profile=photographer] .quote blockquote{font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.4;letter-spacing:-.02em}
+[data-profile=photographer] .awards li,[data-profile=photographer] .chips2 li{font-size:.9rem}
+/* films + contact in light */
+[data-profile=photographer] .films{background:var(--bg2);color:#121212;--bg:#121212;--ink:#f1efea}
+[data-profile=photographer] .films .h3{font-size:1.2rem;font-weight:500}
+[data-profile=photographer] .contact{background:#f1efea;color:#121212;--bg:#121212;--ink:#f1efea;border-top:1px solid var(--line);padding-bottom:clamp(110px,12vw,150px)}
+[data-profile=photographer] .contact__h{font-size:clamp(1.6rem,3.2vw,2.8rem);font-weight:400;letter-spacing:-.03em;max-width:24ch;margin-bottom:clamp(2rem,5vw,4rem)}
+[data-profile=photographer] .contact__mail{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:500;letter-spacing:-.02em;border-bottom-color:currentColor}
+[data-profile=photographer] .contact .btn{background:#121212;color:#f1efea;border-color:#121212}[data-profile=photographer] .contact .btn:hover{background:transparent;color:#121212}
+/* case study */
+[data-profile=photographer] .cs--gallery .cs-h{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:.4rem}
+[data-profile=photographer] .cs-plate__meta{font-size:.7rem;margin-top:.8rem}
+[data-profile=photographer] .cs-plate__img{max-width:var(--max);margin-inline:auto}
+[data-profile=photographer] .cs-plate__img{aspect-ratio:4/5}@media (min-width:900px){[data-profile=photographer] .cs-plate__img{aspect-ratio:3/2}}
+[data-profile=photographer] .cs-lede{font:400 clamp(1.05rem,1.5vw,1.3rem)/1.5 var(--f-body);letter-spacing:-.01em;max-width:40ch}
+[data-profile=photographer] .cs-sec{padding-block:clamp(40px,7vw,96px)}
+[data-profile=photographer] .gal--cine{gap:clamp(40px,7vw,100px)}
+[data-profile=photographer] .gal--cine .gal__it{max-width:var(--max);margin-inline:auto!important;width:100%!important;padding-inline:var(--gut)}
+[data-profile=photographer] .gal--cine .gal__it--tall{max-width:620px}
+[data-profile=photographer] .gal--cine .gal__btn{aspect-ratio:3/2!important}[data-profile=photographer] .gal--cine .gal__it--tall .gal__btn{aspect-ratio:4/5!important}
+[data-profile=photographer] .res b{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;letter-spacing:-.04em}
+[data-profile=photographer] .cs-out{font-size:1.05rem}
+[data-profile=photographer] .next{background:transparent;color:var(--ink);border-top:1px solid var(--line);padding-block:clamp(36px,5vw,64px)}
+[data-profile=photographer] .next strong{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:500;letter-spacing:-.035em}
+[data-profile=photographer] .next .arr{width:28px!important;height:28px!important}
+[data-profile=photographer] .cs-cta h2{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:400}
+.svc__tx ul{display:block;margin:1rem 0 1.4rem}.svc__tx li{font:400 .95rem/1.4 var(--f-body);padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;max-width:34ch}
+[data-profile=photographer] .gal--cine .gal__it.imgr{background:none}

@@ -9,6 +9,10 @@ export function hero(d) {
   const fig = (cls = '', sizes = '100vw') => `<figure class="hero__fig ${cls}">${img(h.image, h.alt, { eager: true, sizes, w: 1600 })}<figcaption>${esc(h.caption)}</figcaption></figure>`;
   const common = `<p class="eyebrow">${esc(h.kicker)}</p>`;
   switch (h.variant) {
+    case 'quiet': return `<section class="hero hero--quiet" id="top"><div class="wrap">
+      <figure class="quiet__fig">${img(h.image, h.alt, { eager: true, sizes: '(min-width:1200px) 1100px, 100vw', w: 1800 })}</figure>
+      <p class="quiet__cap"><span>${esc(h.caption)}</span><span>${esc(h.kicker)}</span></p>
+      <div class="quiet__txt"><div><h1>${esc(b.name)}</h1><p>${esc(b.title)}</p></div><p>${esc(h.intro)}</p><p class="quiet__links"><a href="#work">${esc(h.cta.primary)}</a><a href="#contact">${esc(h.cta.secondary)}</a></p></div></div></section>`;
     case 'plate': return `<section class="hero hero--plate" id="top"><div class="wrap"><div class="plate__top"><span>${esc(h.kicker)}</span><span>${esc(h.caption)}</span></div>
       <figure class="plate__fig">${img(h.image, h.alt, { eager: true, sizes: '(min-width:900px) 82vw, 100vw', w: 1800 })}</figure>
       <h1 class="plate__name ln"><span style="--i:0">${esc(b.name)}</span></h1>
@@ -31,6 +35,7 @@ export function hero(d) {
 }
 
 export function stats(d) {
+  if (!d.stats || !d.stats.length) return '';
   return `<section class="stats" aria-label="At a glance"><div class="wrap"><ul>${d.stats.map(s => `<li class="rv"><b><span data-count="${s.v}" data-dec="${s.d || 0}">${s.v}</span>${s.u ? esc(s.u) : ''}</b><span>${esc(s.l)}</span></li>`).join('')}</ul></div></section>`;
 }
 
