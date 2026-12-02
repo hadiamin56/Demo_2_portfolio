@@ -42,11 +42,10 @@ const contactForm = () => `<form class="form" id="enq" novalidate>
 
 /* ---------- pages ---------- */
 const pages = {
-  home: () => `<section class="hero"><div class="wrap hero__g"><figure class="hero__fig"><div class="mat mat--lg"><div class="ph">${img(intro.image, intro.alt, '(min-width:860px) 46vw, 100vw', true)}</div></div><figcaption class="plate"><span>Plate I</span><span>Highland morning, Isle of Skye</span><span>Edition 3 / 12</span></figcaption></figure>
-    <div class="hero__txt"><p class="role"><span>${esc(site.role)}</span><span>${esc(site.location)}</span></p><h1 class="h1">${esc(intro.line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1><p class="lead">${esc(intro.text)}</p>
-    <div class="btns"><a class="btn" href="work.html">View my work</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon.replace('<svg', '<svg width="18" height="18"')} WhatsApp me</a></div>
+  home: () => `<section class="mosaic-sec" aria-label="Selected photographs"><div class="mosaic">${[0, 1, 8, 3, 5, 2, 4, 6, 7].map((n, k) => { const p = photos[n]; return `<button class="tile t${k + 1}" data-lb="${n}" aria-label="Enlarge: ${esc(p.t)}"><span class="ph">${img(p.id, p.t, '(min-width:900px) 40vw, 60vw', k === 0)}</span><span class="tile__cap"><i>No. ${String(n + 1).padStart(2, '0')}</i><b>${esc(p.t)}</b><span>${esc(p.place)}</span></span></button>`; }).join('')}</div></section>
+  <section class="intro"><div class="wrap intro__g"><div><p class="role"><span>${esc(site.role)}</span><span>${esc(site.location)}</span></p><h1 class="h1">${esc(intro.line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1></div>
+    <div><p class="lead">${esc(intro.text)}</p><div class="btns"><a class="btn" href="work.html">View all work</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon.replace('<svg', '<svg width="18" height="18"')} WhatsApp me</a></div>
     <div class="facts">${intro.facts.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></div></section>
-  <section class="sec"><div class="wrap">${sectionHead('Selected photographs', 'work.html', 'All work')}<div class="feature">${photos.slice(0, 3).map((p, i) => photoBtn(p, i, '4/5')).join('')}</div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('Films', 'videos.html', 'All videos')}<div class="vids vids--two">${videos.slice(0, 2).map(vidCard).join('')}</div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('What I do', 'about.html', 'More about me')}<div class="svc">${services.map(s => `<article class="rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></article>`).join('')}</div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('Trusted by', 'clients.html', 'Client work')}<ul class="roll">${clients.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
