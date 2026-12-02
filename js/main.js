@@ -62,7 +62,7 @@ const pages = {
   <div class="hero3__r"><p>“${esc(hero.quote)}”</p><span class="sig" aria-hidden="true">${esc(hero.sig)}</span></div>
   <button class="pause" type="button" aria-pressed="false"><span class="pause__i" aria-hidden="true"><i></i><i></i></span><span class="pause__t">Pause</span></button>
 </section>
-<div class="tick" aria-hidden="true"><div class="tick__in">${tick}</div></div>
+<div class="strip" aria-hidden="true"><div class="strip__in">${[...photos, ...photos].map((p, i) => `<span class="frame"><img src="${U(p.id, 480)}" alt="" loading="lazy" decoding="async"><i>${String(i % photos.length + 1).padStart(2, '0')}A</i></span>`).join('')}</div></div><div class="tick" aria-hidden="true"><div class="tick__in">${tick}</div></div>
 <section class="wrap stats3" aria-label="At a glance">${stats.map(([a, b]) => `<div class="rv"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
 <section class="sec sec--tight"><div class="wrap about3"><figure class="about3__fig rv"><div class="mat mat--lg"><div class="ph" style="aspect-ratio:4/5">${img(intro.image, intro.alt, '(min-width:900px) 38vw, 90vw')}</div></div><figcaption class="badge" aria-hidden="true"><b>Est.</b><span>2012</span></figcaption></figure>
   <div class="about3__tx"><p class="role"><span>${esc(site.role)}</span><span>${esc(site.location)}</span></p><h2 class="h1">${esc(intro.line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h2><p class="lead">${esc(intro.text)}</p>

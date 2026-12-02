@@ -416,3 +416,5 @@ body{font-family:var(--sans);font-size:15.5px;line-height:1.6}
 
 /* v3 extras: decorative hero bits used only by the optional themes in css/hero.css and css/dusk.css */
 .hero3__bg,.sticker{display:none}.hero3__l h1 em{font-style:normal;display:block}
+@media (max-width:859px){.hero3__l h1,.hero3__l .mono{text-shadow:0 0 12px #fff,0 0 3px #fff}}
+.strip{display:none}
