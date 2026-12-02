@@ -73,7 +73,10 @@ const pages = {
 <section class="sec sec--paper"><div class="wrap">${sectionHead('What I do', 'about.html', 'Full details')}<div class="bento">${services.map((s, i) => `<article class="bc rv"><div class="bc__img ph">${img(ph(svcImg[i]).id, '', '(min-width:1060px) 25vw, (min-width:760px) 50vw, 100vw')}<span class="bc__n">0${i + 1}</span></div><div class="bc__b"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${s.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}</div></div></section>
 <section class="sec sec--dark"><div class="wrap">${sectionHead('How we work together')}<ol class="steps">${process.map(([t, d], i) => `<li class="rv"><span class="steps__n">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>
 <section class="sec"><div class="wrap">${sectionHead('Client projects', 'clients.html', 'All client work')}<div class="proj">${work.map(w => `<a class="pj rv" href="client.html?p=${w.slug}"><span class="mat"><span class="ph" style="aspect-ratio:16/10">${img(w.cover, w.alt, '(min-width:760px) 45vw, 100vw')}</span><span class="pj__stat"><b>${esc(w.stat[0])}</b><span>${esc(w.stat[1])}</span></span></span><span class="pj__m"><span class="pj__tags"><i>${esc(w.type)}</i><i>${esc(w.year)}</i><i>${esc(w.place)}</i></span><h3>${esc(w.title)}</h3><p>${esc(w.client)}</p><span class="pj__go">View project ↗</span></span></a>`).join('')}</div></div></section>
-<section class="sec sec--sand"><div class="wrap">${sectionHead('Films', 'videos.html', 'All videos')}<div class="vids vids--shorts vids--s4">${videos.slice(0, 4).map(vidCard).join('')}</div></div></section>
+<section class="sec stage" id="shorts" aria-label="Films"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="stars" aria-hidden="true"></canvas><div class="wrap">${(secN++, '')}<div class="stage__head"><div><p class="mono">${videos.length} Shorts</p><h2 class="h2">Films, <em>in motion</em></h2></div><a class="link" href="videos.html">All videos</a></div>
+<div class="cf" role="group" aria-roledescription="carousel" aria-label="Shorts" tabindex="0"><div class="cf__track">${videos.map((v, i) => `<article class="ph3" data-i="${i}" data-id="${esc(v.youtube)}" aria-label="${esc(v.title)}"><div class="ph3__dev"><span class="ph3__notch"></span><div class="ph3__scr"><img src="https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="ph3__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div></div><p class="ph3__t"><i>${String(i + 1).padStart(2, '0')}</i>${esc(v.title)}</p></article>`).join('')}</div>
+<button class="cf__nav cf__prev" type="button" aria-label="Previous short">←</button><button class="cf__nav cf__next" type="button" aria-label="Next short">→</button></div>
+<div class="cf__foot"><div class="cf__dots">${videos.map((v, i) => `<button type="button" data-d="${i}" aria-label="Show ${esc(v.title)}"></button>`).join('')}</div><p class="cf__hint">Drag, swipe or use the arrow keys</p></div></div></section>
 <section class="sec"><div class="wrap two3"><div>${sectionHead('Skills')}<ul class="meters">${skills.map(([t, d, v]) => `<li class="rv"><div><b>${esc(t)}</b><span>${v}%</span></div><i style="--p:${v}%"></i><p>${esc(d)}</p></li>`).join('')}</ul></div>
   <div>${sectionHead('In the bag')}<ul class="kit">${kit.map(([t, d]) => `<li class="rv"><span>${esc(t)}</span><b>${esc(d)}</b></li>`).join('')}</ul><div class="polaroid rv"><div class="mat"><div class="ph" style="aspect-ratio:5/4">${img(ph(11).id, ph(11).t, '(min-width:900px) 36vw, 90vw')}</div></div><span class="plate"><span>Plate</span><span>${esc(ph(11).t)}</span></span></div></div></div></section>
 <section class="sec sec--paper"><div class="wrap">${sectionHead('Trusted by', 'clients.html', 'Client work')}<div class="logos" aria-label="Clients"><div class="logos__in">${[...clients, ...clients].map(c => `<span>${esc(c)}</span>`).join('')}</div></div>
@@ -217,6 +220,63 @@ if (heroEl) {
     sizeCanvas(); tx = bx = e.clientX - r.left; ty = by = e.clientY - r.top; trad = Math.hypot(r.width, r.height); on = true; heroEl.classList.add('is-colour'); kick();
   });
   addEventListener('resize', () => { if (on) sizeCanvas(); });
+}
+
+/* Shorts stage: 3D coverflow, starfield, in-page players */
+const stageEl = $('#shorts');
+if (stageEl) {
+  const cf = $('.cf', stageEl), cards = $$('.ph3', cf), dots = $$('.cf__dots button', stageEl), n = cards.length;
+  const reduceM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let act = 0, seen = false, timer = 0;
+  const layout = () => {
+    const W = cards[0].offsetWidth;
+    cards.forEach((c, i) => {
+      let d = ((i - act + n * 1.5) % n) - n / 2 + (n % 2 ? 0 : 0); d = Math.round(d);
+      if (d < -Math.floor(n / 2) + (n % 2 ? 0 : 1) - 1) d += n;
+      const ad = Math.abs(d), s = Math.sign(d);
+      const x = s * (ad === 1 ? .8 : ad === 2 ? 1.36 : 1.7) * W;
+      c.style.transform = `translate3d(${x}px,0,${-ad * 130}px) rotateY(${-s * Math.min(ad, 2) * 36}deg) scale(${1 - Math.min(ad, 2) * .1})`;
+      c.style.opacity = ad > 2 ? 0 : ad === 0 ? 1 : ad === 1 ? .8 : .4;
+      c.style.filter = ad ? `blur(${ad * 1.4}px) brightness(${1 - ad * .12})` : 'none';
+      c.style.zIndex = 10 - ad; c.style.visibility = ad > 2 ? 'hidden' : 'visible';
+      c.classList.toggle('is-active', ad === 0); c.setAttribute('aria-hidden', ad ? 'true' : 'false');
+    });
+    dots.forEach((b, i) => b.setAttribute('aria-current', i === act));
+  };
+  const mount = () => {
+    cards.forEach((c, i) => {
+      const scr = $('.ph3__scr', c), f = $('iframe,.ph3__out', scr), on = i === act && seen;
+      if (on && !f) {
+        scr.insertAdjacentHTML('beforeend', window.__PREVIEW__
+          ? `<a class="ph3__out" href="https://www.youtube.com/shorts/${c.dataset.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`
+          : `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.dataset.id)}?rel=0&playsinline=1&modestbranding=1" title="${esc($('.ph3__t', c).textContent)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
+        c.classList.add('is-live');
+      } else if (!on && f) { f.remove(); c.classList.remove('is-live'); }
+    });
+  };
+  const go = i => { act = ((i % n) + n) % n; layout(); clearTimeout(timer); timer = setTimeout(mount, 420); };
+  layout(); addEventListener('resize', layout);
+  $('.cf__prev', stageEl).onclick = () => go(act - 1); $('.cf__next', stageEl).onclick = () => go(act + 1);
+  dots.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  cards.forEach((c, i) => c.addEventListener('click', e => { if (i !== act) { e.preventDefault(); go(i); } }));
+  cf.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(act + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(act - 1); e.preventDefault(); } });
+  /* drag / swipe */
+  let sx = null; cf.addEventListener('pointerdown', e => { if (!e.target.closest('iframe,a,button')) sx = e.clientX; });
+  addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 55) go(act + (dx < 0 ? 1 : -1)); });
+  /* gentle tilt of the active phone */
+  cf.addEventListener('pointermove', e => { const r = cf.getBoundingClientRect(); cf.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); cf.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
+  /* mount the player only once the stage is on screen */
+  let vis = false;
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !seen) { seen = true; mount(); } }, { threshold: .25 }).observe(stageEl);
+  /* starfield */
+  const cvs = $('.stars', stageEl), cx2 = cvs.getContext('2d'); let stars = [], dp = 1;
+  const fit = () => { dp = Math.min(2, devicePixelRatio || 1); cvs.width = stageEl.clientWidth * dp; cvs.height = stageEl.clientHeight * dp; stars = Array.from({ length: Math.round(stageEl.clientWidth / 14) }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.5 + .4, p: Math.random() * 6.28, s: Math.random() * 1.2 + .4, v: Math.random() * .00002 + .000005 })); };
+  const paintStars = t => {
+    cx2.clearRect(0, 0, cvs.width, cvs.height);
+    stars.forEach(s => { s.y -= s.v * 16; if (s.y < 0) s.y = 1; const a = .25 + .75 * (.5 + .5 * Math.sin(t / 1000 * s.s + s.p)); cx2.globalAlpha = reduceM ? .5 : a; cx2.fillStyle = s.r > 1.3 ? '#bcd0ff' : '#fff'; cx2.beginPath(); cx2.arc(s.x * cvs.width, s.y * cvs.height, s.r * dp, 0, 6.283); cx2.fill(); });
+    if (!reduceM && vis) requestAnimationFrame(paintStars); else if (!reduceM) setTimeout(() => requestAnimationFrame(paintStars), 400);
+  };
+  fit(); addEventListener('resize', fit); requestAnimationFrame(paintStars);
 }
 
 /* YouTube facade: iframe is only created on click */

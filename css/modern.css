@@ -44,8 +44,6 @@ main:has(.hero3)>.sec,main:has(.hero3)>.cta3{margin:clamp(8px,1.1vw,14px);border
 main:has(.hero3)>:nth-child(5),main:has(.hero3)>:nth-child(8),main:has(.hero3)>:nth-child(11),main:has(.hero3)>:nth-child(13),main:has(.hero3)>:nth-child(15){background:#fff}
 main:has(.hero3)>:nth-child(6){background:#111114;--ink:#fff;--paper:#111114;--mute:#A8A8B2;--line:rgba(255,255,255,.18);color:#fff}
 main:has(.hero3)>:nth-child(6) .link{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}main:has(.hero3)>:nth-child(6) .link:hover{background:#fff;color:#111114}
-main:has(.hero3)>:nth-child(10){background:var(--blue);--ink:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.3);color:#fff}
-main:has(.hero3)>:nth-child(10) .link{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}main:has(.hero3)>:nth-child(10) .link:hover{background:#fff;color:var(--blue)}
 .sec--paper,.sec--sand,.sec--dark,.sec--flush{background:none;color:inherit}
 .sec--flush:has(.ig){--ink:#111114}
 /* about */
