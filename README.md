@@ -1,4 +1,4 @@
-# Noor Halvorsen — photographer portfolio (demo)
+# Ishfaq Ahmad — photographer portfolio (demo)
 
 A simple, fast, multipage portfolio for a photographer. No build step.
 

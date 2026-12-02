@@ -1,4 +1,4 @@
-import { site, intro, photos, videos, skills, services, clients, testimonials, work } from './data.js';
+import { site, intro, photos, videos, skills, services, clients, testimonials, work, hero, ticker, stats, process, kit, packages, faqs } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,11 +25,12 @@ const footer = () => `<footer class="ftr"><div class="wrap ftr__g">
 
 const photoBtn = (p, i, r) => `<button class="grid__it rv" data-lb="${i}" aria-label="Enlarge: ${esc(p.t)}"><span class="mat"><span class="ph" style="--r:${r}">${img(p.id, p.t, '(min-width:980px) 33vw, (min-width:560px) 50vw, 100vw')}</span></span><span class="cap"><i>No. ${String(i + 1).padStart(2, '0')}</i><b>${esc(p.t)}</b><span>${esc(p.place)}</span></span></button>`;
 const RATIOS = ['4/5', '3/2', '4/5', '1/1', '3/4', '3/2'];
-let secN = 0; const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-const sectionHead = (t, href, label) => `<div class="sec__h"><div><span class="num">${ROMAN[secN++ % 7]}</span><h2 class="h2">${t}</h2></div>${href ? `<a class="link" href="${href}">${label}</a>` : ''}</div>`;
+let secN = 0; const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
+const sectionHead = (t, href, label) => `<div class="sec__h"><div><span class="num">${ROMAN[secN++ % 15]}</span><h2 class="h2">${t}</h2></div>${href ? `<a class="link" href="${href}">${label}</a>` : ''}</div>`;
 
-const facade = v => `<button class="facade" data-play="${esc(v.youtube)}" data-title="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}">${img(v.poster, '', '(min-width:900px) 50vw, 100vw')}<span class="facade__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="facade__len">${esc(v.length)}</span></button>`;
-const vidCard = v => `<article class="vid rv"><div class="mat"><div class="vid__frame">${facade(v)}</div></div><div class="vid__meta"><div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div><a class="link small" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">Open on YouTube</a></div></article>`;
+const facade = v => `<button class="facade" data-play="${esc(v.youtube)}" data-title="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="facade__tag">${esc(v.kind)}</span><span class="facade__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`;
+const embed = v => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&playsinline=1&modestbranding=1" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const vidCard = v => `<article class="vid rv"><div class="mat"><div class="vid__frame">${embed(v)}</div></div><div class="vid__meta"><h2>${esc(v.title)}</h2><a class="link small" href="https://www.youtube.com/shorts/${esc(v.youtube)}" target="_blank" rel="noopener">Open on YouTube</a></div></article>`;
 
 const contactForm = () => `<form class="form" id="enq" novalidate>
   <fieldset><legend>What do you need?</legend><div class="chips">${['Commissioned shoot', 'Editorial', 'Prints', 'Workshop', 'Something else'].map((t, i) => `<label class="chip"><input type="radio" name="type" value="${t}" ${i === 0 ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
@@ -42,20 +43,52 @@ const contactForm = () => `<form class="form" id="enq" novalidate>
 
 /* ---------- pages ---------- */
 const pages = {
-  home: () => `<section class="mosaic-sec" aria-label="Selected photographs"><div class="mosaic">${[0, 1, 8, 3, 5, 2, 4, 6, 7].map((n, k) => { const p = photos[n]; return `<button class="tile t${k + 1}" data-lb="${n}" aria-label="Enlarge: ${esc(p.t)}"><span class="ph">${img(p.id, p.t, '(min-width:900px) 40vw, 60vw', k === 0)}</span><span class="tile__cap"><i>No. ${String(n + 1).padStart(2, '0')}</i><b>${esc(p.t)}</b><span>${esc(p.place)}</span></span></button>`; }).join('')}</div></section>
-  <section class="intro"><div class="wrap intro__g"><div><p class="role"><span>${esc(site.role)}</span><span>${esc(site.location)}</span></p><h1 class="h1">${esc(intro.line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1></div>
-    <div><p class="lead">${esc(intro.text)}</p><div class="btns"><a class="btn" href="work.html">View all work</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon.replace('<svg', '<svg width="18" height="18"')} WhatsApp me</a></div>
-    <div class="facts">${intro.facts.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></div></section>
-  <section class="sec"><div class="wrap">${sectionHead('Films', 'videos.html', 'All videos')}<div class="vids vids--two">${videos.slice(0, 2).map(vidCard).join('')}</div></div></section>
-  <section class="sec"><div class="wrap">${sectionHead('What I do', 'about.html', 'More about me')}<div class="svc">${services.map(s => `<article class="rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></article>`).join('')}</div></div></section>
-  <section class="sec"><div class="wrap">${sectionHead('Trusted by', 'clients.html', 'Client work')}<ul class="roll">${clients.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
-  <section class="sec"><div class="wrap"><h2 class="h1" style="max-width:20ch">Have a place you want seen?</h2><div class="btns"><a class="btn" href="contact.html">Get in touch</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div></div></section>`,
+  home: () => {
+    const ph = n => photos[n];
+    const cards = [['w', 0], ['p', 2], ['w', 1], ['p', 8], ['w', 2], ['p', 12], ['w', 3], ['p', 9]].map(([k, n]) => k === 'w'
+      ? { href: `client.html?p=${work[n].slug}`, id: work[n].cover, t: work[n].title, m: work[n].client }
+      : { href: 'work.html', id: ph(n).id, t: ph(n).t, m: ph(n).place });
+    const card = c => `<a class="cc" href="${c.href}" aria-label="${esc(c.t)} — ${esc(c.m)}"><span class="cc__in ph"><img src="${U(c.id, 640)}" alt="" decoding="async" onload="this.classList.add('ok')"><span class="cc__t"><i>${esc(c.m)}</i><b>${esc(c.t)}</b></span><span class="cc__go" aria-hidden="true">↗</span></span></a>`;
+    const tick = [...ticker, ...ticker].map(t => `<span>${esc(t)}</span>`).join('');
+    const mosaic = [0, 1, 8, 3, 5, 2, 4, 6, 7].map((n, k) => { const p = photos[n]; return `<button class="tile t${k + 1}" data-lb="${n}" aria-label="Enlarge: ${esc(p.t)}"><span class="ph">${img(p.id, p.t, '(min-width:900px) 40vw, 60vw', k === 0)}</span><span class="tile__cap"><i>No. ${String(n + 1).padStart(2, '0')}</i><b>${esc(p.t)}</b><span>${esc(p.place)}</span></span></button>`; }).join('');
+    const svcImg = [0, 8, 1, 5];
+    const waI = waIcon.replace('<svg', '<svg width="18" height="18"');
+    return `<section class="hero3" id="hero" aria-label="Introduction">
+  <div class="hero3__top"><span class="pill"><i class="dot"></i>${esc(hero.status[0])} <em>/ ${esc(hero.status[1])}</em></span><span class="pill pill--2">${esc(hero.lives[0])} <em>/ ${esc(hero.lives[1])}</em></span></div>
+  <div class="cyl" aria-label="Selected work. Each card is a link.">${cards.map(card).join('')}</div>
+  <div class="hero3__bg" aria-hidden="true">${site.name.split(' ').map(esc).join('<br>')}</div><div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stk" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#stk" textLength="276" lengthAdjust="spacing">Available worldwide ✦ Booking 2026 ✦ </textPath></text></svg><b>✦</b></div><div class="hero3__glow" aria-hidden="true"></div>
+  <figure class="cut" aria-label="Portrait of ${esc(site.name)}"><img src="img/ishfaq-cutout.webp" alt="${esc(site.name)}, photographer" width="715" height="920" fetchpriority="high"><canvas class="cut__col" aria-hidden="true"></canvas><figcaption class="cut__hint"><i></i>Hover to see colour</figcaption></figure>
+  <div class="hero3__l"><p class="mono">${esc(hero.hello)}</p><h1>${hero.title.map((t, i) => i ? `<em>${esc(t)}</em>` : esc(t)).join('')}</h1><div class="hero3__btns"><a class="cta" href="contact.html"><span class="cta__ic" aria-hidden="true"><svg viewBox="0 0 24 12" width="22" height="11"><path d="M1 1l5 5-5 5M8 1l5 5-5 5M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="cta__t">${esc(hero.cta)}</span></a><a class="roundwa" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon}</a></div></div>
+  <div class="hero3__r"><p>“${esc(hero.quote)}”</p><span class="sig" aria-hidden="true">${esc(hero.sig)}</span></div>
+  <button class="pause" type="button" aria-pressed="false"><span class="pause__i" aria-hidden="true"><i></i><i></i></span><span class="pause__t">Pause</span></button>
+</section>
+<div class="tick" aria-hidden="true"><div class="tick__in">${tick}</div></div>
+<section class="wrap stats3" aria-label="At a glance">${stats.map(([a, b]) => `<div class="rv"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</section>
+<section class="sec sec--tight"><div class="wrap about3"><figure class="about3__fig rv"><div class="mat mat--lg"><div class="ph" style="aspect-ratio:4/5">${img(intro.image, intro.alt, '(min-width:900px) 38vw, 90vw')}</div></div><figcaption class="badge" aria-hidden="true"><b>Est.</b><span>2012</span></figcaption></figure>
+  <div class="about3__tx"><p class="role"><span>${esc(site.role)}</span><span>${esc(site.location)}</span></p><h2 class="h1">${esc(intro.line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h2><p class="lead">${esc(intro.text)}</p>
+    <p class="body2">I grew up on a fishing island above the Arctic Circle, where winter light lasts an hour and summer light never ends. Photography began as a way to understand it. Today I travel to places that make me stand still.</p>
+    <ul class="tags">${skills.map(s => `<li>${esc(s[0])}</li>`).join('')}</ul>
+    <div class="btns"><a class="btn" href="about.html">More about me</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waI} WhatsApp me</a></div></div></div></section>
+<section class="sec sec--tight sec--flush"><div class="wrap">${sectionHead('Selected work', 'work.html', 'See all photographs')}</div><div class="mosaic-sec"><div class="mosaic">${mosaic}</div></div></section>
+<section class="sec sec--paper"><div class="wrap">${sectionHead('What I do', 'about.html', 'Full details')}<div class="bento">${services.map((s, i) => `<article class="bc rv"><div class="bc__img ph">${img(ph(svcImg[i]).id, '', '(min-width:1060px) 25vw, (min-width:760px) 50vw, 100vw')}<span class="bc__n">0${i + 1}</span></div><div class="bc__b"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${s.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}</div></div></section>
+<section class="sec sec--dark"><div class="wrap">${sectionHead('How we work together')}<ol class="steps">${process.map(([t, d], i) => `<li class="rv"><span class="steps__n">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>
+<section class="sec"><div class="wrap">${sectionHead('Client projects', 'clients.html', 'All client work')}<div class="proj">${work.map(w => `<a class="pj rv" href="client.html?p=${w.slug}"><span class="mat"><span class="ph" style="aspect-ratio:16/10">${img(w.cover, w.alt, '(min-width:760px) 45vw, 100vw')}</span><span class="pj__stat"><b>${esc(w.stat[0])}</b><span>${esc(w.stat[1])}</span></span></span><span class="pj__m"><span class="pj__tags"><i>${esc(w.type)}</i><i>${esc(w.year)}</i><i>${esc(w.place)}</i></span><h3>${esc(w.title)}</h3><p>${esc(w.client)}</p><span class="pj__go">View project ↗</span></span></a>`).join('')}</div></div></section>
+<section class="sec sec--sand"><div class="wrap">${sectionHead('Films', 'videos.html', 'All videos')}<div class="vids vids--shorts vids--s4">${videos.slice(0, 4).map(vidCard).join('')}</div></div></section>
+<section class="sec"><div class="wrap two3"><div>${sectionHead('Skills')}<ul class="meters">${skills.map(([t, d, v]) => `<li class="rv"><div><b>${esc(t)}</b><span>${v}%</span></div><i style="--p:${v}%"></i><p>${esc(d)}</p></li>`).join('')}</ul></div>
+  <div>${sectionHead('In the bag')}<ul class="kit">${kit.map(([t, d]) => `<li class="rv"><span>${esc(t)}</span><b>${esc(d)}</b></li>`).join('')}</ul><div class="polaroid rv"><div class="mat"><div class="ph" style="aspect-ratio:5/4">${img(ph(11).id, ph(11).t, '(min-width:900px) 36vw, 90vw')}</div></div><span class="plate"><span>Plate</span><span>${esc(ph(11).t)}</span></span></div></div></div></section>
+<section class="sec sec--paper"><div class="wrap">${sectionHead('Trusted by', 'clients.html', 'Client work')}<div class="logos" aria-label="Clients"><div class="logos__in">${[...clients, ...clients].map(c => `<span>${esc(c)}</span>`).join('')}</div></div>
+  <div class="quotes3">${testimonials.map(t => `<figure class="tq rv"><span class="tq__m" aria-hidden="true">“</span><blockquote>${esc(t.q)}</blockquote><figcaption><i aria-hidden="true">${esc(t.a[0])}</i><span>${esc(t.a)}<br><small>sample testimonial</small></span></figcaption></figure>`).join('')}</div></div></section>
+<section class="sec"><div class="wrap">${sectionHead('Packages', 'contact.html', 'Ask for a quote')}<div class="pk">${packages.map(k => `<article class="pk__c rv${k.hot ? ' pk__c--hot' : ''}">${k.hot ? '<em class="pk__flag">Most booked</em>' : ''}<h3>${esc(k.n)}</h3><p class="pk__p">${esc(k.p)}</p><p class="pk__d">${esc(k.d)}</p><ul>${k.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${k.hot ? '' : 'btn--ghost'}" href="contact.html">Enquire</a></article>`).join('')}</div><p class="note">Sample pricing for demonstration. Every project is quoted individually.</p></div></section>
+<section class="sec sec--tight sec--flush"><div class="wrap">${sectionHead('On Instagram', site.social[0][1], '@' + site.name.toLowerCase().replace(/\s+/g, '.'))}</div><div class="ig">${[3, 6, 2, 12, 5, 9].map(n => `<a class="ig__t" href="${esc(site.social[0][1])}" target="_blank" rel="noopener" aria-label="${esc(ph(n).t)} on Instagram"><span class="ph">${img(ph(n).id, ph(n).t, '(min-width:900px) 17vw, 34vw')}</span><span class="ig__o" aria-hidden="true">♡ ↗</span></a>`).join('')}</div></section>
+<section class="sec"><div class="wrap faq3"><div>${sectionHead('Questions')}<p class="lead">Can’t find your answer? Write or send a WhatsApp, I reply within two working days.</p></div><div class="faq">${faqs.map(([q, a], i) => `<details class="rv" ${i === 0 ? 'open' : ''}><summary>${esc(q)}<span aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+<section class="cta3"><div class="wrap"><p class="mono">${esc(site.hours)}</p><h2>Have a place you want <em>seen?</em></h2><div class="btns"><a class="btn btn--inv" href="contact.html">Get in touch</a><a class="btn btn--wa btn--inv2" href="${WA}" target="_blank" rel="noopener">${waI} WhatsApp</a></div><ul class="cta3__i"><li><span>Email</span><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li><li><span>Phone</span><a href="tel:${esc(site.phone.replace(/[^\d+]/g, ''))}">${esc(site.phone)}</a></li><li><span>Based in</span>${esc(site.location)}</li></ul></div></section>`;
+  },
 
   work: () => `<section class="sec"><div class="wrap"><h1 class="h1">Work</h1><p class="lead" style="margin:.8rem 0 2rem">Landscape, travel, night and editorial photography. Tap any image to view it large.</p>
     <div class="filters" role="group" aria-label="Filter photographs">${['All', 'Landscape', 'Travel', 'Night', 'Editorial'].map((c, i) => `<button data-f="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</div>
     <div class="grid" id="grid">${photos.map((p, i) => photoBtn(p, i, RATIOS[i % RATIOS.length])).join('')}</div></div></section>`,
 
-  videos: () => `<section class="sec"><div class="wrap"><h1 class="h1">Videos</h1><p class="lead" style="margin:.8rem 0 2.4rem">Expedition films, behind-the-scenes and showreels.</p><div class="vids vids--feat">${videos.map(vidCard).join('')}</div>
+  videos: () => `<section class="sec"><div class="wrap"><h1 class="h1">Videos</h1><p class="lead" style="margin:.8rem 0 2.4rem">Short films and reels. Tap play to watch.</p><div class="vids vids--shorts vids--s3">${videos.map(vidCard).join('')}</div>
     <p class="note">Videos load from YouTube (privacy-enhanced mode) only when you press play, so this page stays light and fast.</p></div></section>`,
 
   about: () => `<section class="sec"><div class="wrap two"><figure class="about__fig"><div class="mat"><div class="ph" style="aspect-ratio:4/5">${img(intro.image, '', '340px')}</div></div></figure><div><h1 class="h1">About</h1><p class="lead" style="margin-top:1rem">${esc(intro.text)}</p>
@@ -104,6 +137,87 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   els.forEach(e => io.observe(e));
 } else els.forEach(e => e.classList.add('in'));
+
+/* Hero: curved moving cards + colour-on-hover cut-out */
+const heroEl = $('#hero');
+if (heroEl) {
+  const cyl = $('.cyl', heroEl), cs = $$('.cc', cyl), cut = $('.cut img', heroEl), pauseB = $('.pause', heroEl);
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let off = 0, speed = reduce ? 0 : 1, target = speed, paused = reduce, last = performance.now(), px = 0, py = 0, vis = true;
+  const setPaused = p => { paused = p; pauseB.setAttribute('aria-pressed', p); $('.pause__t', pauseB).textContent = p ? 'Play' : 'Pause'; pauseB.classList.toggle('is-p', p); };
+  setPaused(reduce);
+  pauseB.addEventListener('click', () => setPaused(!paused));
+  cyl.addEventListener('pointerover', e => { if (e.target.closest('.cc')) target = .12; });
+  cyl.addEventListener('pointerout', () => { target = 1; });
+  cs.forEach(c => c.addEventListener('focus', () => { target = 0; })); cs.forEach(c => c.addEventListener('blur', () => { target = 1; }));
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(heroEl);
+  const frame = t => {
+    const dt = Math.min(64, t - last); last = t;
+    if (vis) {
+      const W = cyl.clientWidth, cw = cs[0].offsetWidth, step = cw * 1.16, total = step * cs.length, R = W * .78;
+      if (!paused) { speed += ((target) - speed) * Math.min(1, dt / 220); off -= dt * .045 * speed * (W / 1400 + .35); } else speed += (0 - speed) * Math.min(1, dt / 220);
+      cyl.style.perspectiveOrigin = `${50 + px * 6}% 50%`;
+      cs.forEach((c, i) => {
+        let x = (((i * step + off) % total) + total) % total - total / 2;
+        const th = Math.max(-1.45, Math.min(1.45, x / R * 1.0)), a = Math.abs(th);
+        const tx = R * Math.sin(th) + px * -14 * (1 - a), tz = R * (1 - Math.cos(th)) * .7;
+        c.style.transform = `translate3d(${tx.toFixed(1)}px,${(a * a * -10).toFixed(1)}px,${tz.toFixed(1)}px) rotateY(${(-th * 52).toFixed(1)}deg)`;
+        const e = Math.max(0, a - .62); c.style.filter = e > 0 ? `blur(${(e * 9).toFixed(1)}px) brightness(${(1 - e * .75).toFixed(2)})` : 'none';
+        c.style.opacity = a > 1.38 ? 0 : 1; c.style.pointerEvents = a > .98 ? 'none' : '';
+        c.style.zIndex = Math.round(100 - a * 40);
+      });
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  /* pointer parallax */
+  heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1; heroEl.style.setProperty('--mx', px.toFixed(3)); heroEl.style.setProperty('--my', py.toFixed(3)); });
+  /* colour reveal: a wobbling liquid blob of the original colour grows from the cursor, only while it is over the person */
+  const col = $('.cut__col', heroEl), ctx = col.getContext('2d');
+  let cv, cx, ready = false, bx = 0, by = 0, tx = 0, ty = 0, rad = 0, trad = 0, ph = 0, raf = 0, on = false, dpr = 1;
+  const prep = () => { try { cv = document.createElement('canvas'); cv.width = 160; cv.height = Math.round(160 * cut.naturalHeight / cut.naturalWidth); cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(cut, 0, 0, cv.width, cv.height); cx.getImageData(0, 0, 1, 1); ready = true; } catch { ready = false; } };
+  cut.complete ? prep() : cut.addEventListener('load', prep);
+  const sizeCanvas = () => { const r = cut.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); col.width = Math.round(r.width * dpr); col.height = Math.round(r.height * dpr); };
+  const paint = t => {
+    const w = col.width / dpr, h = col.height / dpr;
+    bx += (tx - bx) * .2; by += (ty - by) * .2;
+    rad += (trad - rad) * (trad > rad ? .09 : .14); ph = t / 520;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, col.width, col.height);
+    if (rad > .6) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.beginPath();
+      const k = reduce ? 0 : 1, N = 90;
+      for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, r = rad * (1 + k * (.11 * Math.sin(3 * a + ph) + .07 * Math.sin(5 * a - ph * 1.4) + .05 * Math.sin(8 * a + ph * .8))); const x = bx + r * Math.cos(a), y = by + r * Math.sin(a); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.closePath(); ctx.fillStyle = '#000'; ctx.fill();
+      ctx.globalCompositeOperation = 'source-in'; ctx.drawImage(colourImg, 0, 0, w, h); ctx.globalCompositeOperation = 'source-over';
+    }
+    if (rad > .6 || trad > 0) raf = requestAnimationFrame(paint); else raf = 0;
+  };
+  const colourImg = new Image(); colourImg.src = cut.currentSrc || cut.src;
+  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const setOn = (v, e) => {
+    if (v) {
+      const r = cut.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (!on) { if (col.width < 2 || Math.abs(col.width / dpr - r.width) > 2) sizeCanvas(); bx = tx; by = ty; }
+      trad = Math.min(r.width, r.height) * .46;
+    } else trad = 0;
+    on = v; heroEl.classList.toggle('is-colour', v); kick();
+  };
+  const over = e => {
+    const r = cut.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+    if (u < 0 || u > 1 || v < 0 || v > 1) return setOn(false, e);
+    if (!ready) return setOn(true, e);
+    setOn(cx.getImageData(Math.min(cv.width - 1, u * cv.width | 0), Math.min(cv.height - 1, v * cv.height | 0), 1, 1).data[3] > 40, e);
+  };
+  heroEl.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') over(e); });
+  heroEl.addEventListener('pointerleave', e => setOn(false, e));
+  heroEl.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || e.target.closest('a,button')) return;
+    const r = cut.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    if (on) return setOn(false, e);
+    sizeCanvas(); tx = bx = e.clientX - r.left; ty = by = e.clientY - r.top; trad = Math.hypot(r.width, r.height); on = true; heroEl.classList.add('is-colour'); kick();
+  });
+  addEventListener('resize', () => { if (on) sizeCanvas(); });
+}
 
 /* YouTube facade: iframe is only created on click */
 document.addEventListener('click', e => {
