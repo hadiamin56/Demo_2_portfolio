@@ -1,16 +1,26 @@
-# Ishfaq Ahmad — photographer portfolio (demo)
+# Ishfaq Ahmad — photographer portfolio
 
-A simple, fast, multipage portfolio for a photographer. No build step.
+React 19 + Tailwind CSS v4 + Vite, with React Router for the pages.
 
-Pages: `index.html` (intro) · `work.html` (photo gallery + filters + lightbox) · `videos.html` (YouTube) · `about.html` (skills, type of work) · `clients.html` + `client.html` (clients and client work) · `contact.html` (details, form, WhatsApp).
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # output in dist/
+npm run preview   # serve the production build
+```
 
-Run: `python3 -m http.server 8000` and open http://localhost:8000/ (or host on any static host / GitHub Pages).
+## Deploy (Vercel / Netlify)
+Import the repo. Vercel detects Vite automatically (`vercel.json` sets the build command, `dist` output and the single-page rewrite). Netlify uses `public/_redirects`.
 
-## Make it yours — edit `js/data.js`
-- `site`: name, email, phone, **WhatsApp number** (digits only, international format), hours, social links, menu.
-- `intro`, `photos`, `videos`, `skills`, `services`, `clients`, `testimonials`, `work` (client projects).
-- Videos: set `youtube` to a real YouTube video ID. They only load after the visitor presses play. The demo IDs are placeholders.
-- Contact form: "Send on WhatsApp" opens WhatsApp with the message pre-filled; "Send by email" opens a pre-filled email, or posts directly if `site.formEndpoint` is set (Formspree etc.).
-- Photos are Unsplash IDs; replace with the photographer's own images.
+## Structure
+- `src/data.js` — **all content** (name, contact, photos, Shorts, services, packages, FAQs…). Edit this to change the site.
+- `src/pages/` — Home, Work, Videos, About, Clients, Client (project), Contact.
+- `src/components/Hero.jsx` — curved moving card carousel + cut-out portrait with the colour-reveal blob (styles in `src/hero.css`).
+- `src/components/Shorts.jsx` — the 3D phone coverflow on the home page. Swipe, drag, arrows, dots and keyboard all work; tap play and the Short plays inside the page (YouTube privacy-enhanced embed).
+- `src/index.css` — Tailwind theme tokens and a few shared component classes.
+- `public/img/ishfaq-cutout.webp` — the cut-out portrait (made with `tools/make-cutout.py`).
 
-All names, clients and testimonials are fictional demo content.
+## Adding a Short
+Add `{ youtube: 'VIDEO_ID', title: '…', kind: 'YouTube Short' }` to `videos` in `src/data.js` (the ID is the part after `/shorts/`).
+
+All names, clients, testimonials, phone and location are placeholders. Photography via Unsplash.
