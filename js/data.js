@@ -14,7 +14,7 @@ export const site = {
 };
 
 export const intro = {
-  line: 'I photograph mountains, coastlines and the quiet hours in between.',
+  line: 'I photograph mountains, coastlines and the *quiet hours* in between.',
   text: 'Thirteen years of landscape and travel photography for outdoor brands, magazines and tourism boards across 40 countries. Based in northern Norway, available worldwide.',
   image: '1470071459604-3b5ec3a7fe05', alt: 'Green highland cliffs under clouds at sunset',
   facts: [['13', 'years shooting'], ['40+', 'countries'], ['120', 'published stories']]

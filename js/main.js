@@ -20,15 +20,16 @@ const footer = () => `<footer class="ftr"><div class="wrap ftr__g">
   <div><h2>${esc(site.name)}</h2><p>${esc(site.role)}<br>${esc(site.location)}</p></div>
   <div><h2>Pages</h2><ul>${site.nav.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
   <div><h2>Contact</h2><ul><li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li><li><a href="tel:${esc(site.phone.replace(/[^\d+]/g, ''))}">${esc(site.phone)}</a></li>${site.social.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div>
-  <p class="ftr__demo">Demo website. Names, clients and testimonials are fictional placeholders. Photography via Unsplash.</p></div></footer>
+  <p class="ftr__mark" aria-hidden="true">${esc(site.name)}</p><p class="ftr__demo">Demo website. Names, clients and testimonials are fictional placeholders. Photography via Unsplash.</p></div></footer>
   <a class="wa" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon}<span>WhatsApp</span></a>`;
 
-const photoBtn = (p, i, r) => `<button class="grid__it rv" data-lb="${i}" aria-label="Enlarge: ${esc(p.t)}"><span class="ph" style="--r:${r}">${img(p.id, p.t, '(min-width:980px) 33vw, (min-width:560px) 50vw, 100vw')}</span><span class="cap"><b style="font-weight:500">${esc(p.t)}</b><span>${esc(p.place)}</span></span></button>`;
+const photoBtn = (p, i, r) => `<button class="grid__it rv" data-lb="${i}" aria-label="Enlarge: ${esc(p.t)}"><span class="mat"><span class="ph" style="--r:${r}">${img(p.id, p.t, '(min-width:980px) 33vw, (min-width:560px) 50vw, 100vw')}</span></span><span class="cap"><i>No. ${String(i + 1).padStart(2, '0')}</i><b>${esc(p.t)}</b><span>${esc(p.place)}</span></span></button>`;
 const RATIOS = ['4/5', '3/2', '4/5', '1/1', '3/4', '3/2'];
-const sectionHead = (t, href, label) => `<div class="sec__h"><h2 class="h2">${t}</h2>${href ? `<a class="link" href="${href}">${label}</a>` : ''}</div>`;
+let secN = 0; const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const sectionHead = (t, href, label) => `<div class="sec__h"><div><span class="num">${ROMAN[secN++ % 7]}</span><h2 class="h2">${t}</h2></div>${href ? `<a class="link" href="${href}">${label}</a>` : ''}</div>`;
 
 const facade = v => `<button class="facade" data-play="${esc(v.youtube)}" data-title="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}">${img(v.poster, '', '(min-width:900px) 50vw, 100vw')}<span class="facade__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="facade__len">${esc(v.length)}</span></button>`;
-const vidCard = v => `<article class="vid rv"><div class="vid__frame">${facade(v)}</div><div class="vid__meta"><div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div><a class="link small" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">Open on YouTube</a></div></article>`;
+const vidCard = v => `<article class="vid rv"><div class="mat"><div class="vid__frame">${facade(v)}</div></div><div class="vid__meta"><div><h2>${esc(v.title)}</h2><p>${esc(v.text)}</p></div><a class="link small" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" target="_blank" rel="noopener">Open on YouTube</a></div></article>`;
 
 const contactForm = () => `<form class="form" id="enq" novalidate>
   <fieldset><legend>What do you need?</legend><div class="chips">${['Commissioned shoot', 'Editorial', 'Prints', 'Workshop', 'Something else'].map((t, i) => `<label class="chip"><input type="radio" name="type" value="${t}" ${i === 0 ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
@@ -41,14 +42,14 @@ const contactForm = () => `<form class="form" id="enq" novalidate>
 
 /* ---------- pages ---------- */
 const pages = {
-  home: () => `<section class="hero"><div class="wrap hero__g"><figure class="hero__fig ph">${img(intro.image, intro.alt, '(min-width:860px) 46vw, 100vw', true)}</figure>
-    <div class="hero__txt"><p class="role">${esc(site.name)} · ${esc(site.role)}</p><h1 class="h1">${esc(intro.line)}</h1><p class="lead">${esc(intro.text)}</p>
+  home: () => `<section class="hero"><div class="wrap hero__g"><figure class="hero__fig"><div class="mat mat--lg"><div class="ph">${img(intro.image, intro.alt, '(min-width:860px) 46vw, 100vw', true)}</div></div><figcaption class="plate"><span>Plate I</span><span>Highland morning, Isle of Skye</span><span>Edition 3 / 12</span></figcaption></figure>
+    <div class="hero__txt"><p class="role"><span>${esc(site.role)}</span><span>${esc(site.location)}</span></p><h1 class="h1">${esc(intro.line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</h1><p class="lead">${esc(intro.text)}</p>
     <div class="btns"><a class="btn" href="work.html">View my work</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">${waIcon.replace('<svg', '<svg width="18" height="18"')} WhatsApp me</a></div>
     <div class="facts">${intro.facts.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('Selected photographs', 'work.html', 'All work')}<div class="feature">${photos.slice(0, 3).map((p, i) => photoBtn(p, i, '4/5')).join('')}</div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('Films', 'videos.html', 'All videos')}<div class="vids vids--two">${videos.slice(0, 2).map(vidCard).join('')}</div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('What I do', 'about.html', 'More about me')}<div class="svc">${services.map(s => `<article class="rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></article>`).join('')}</div></div></section>
-  <section class="sec"><div class="wrap">${sectionHead('Trusted by', 'clients.html', 'Client work')}<ul class="clients">${clients.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
+  <section class="sec"><div class="wrap">${sectionHead('Trusted by', 'clients.html', 'Client work')}<ul class="roll">${clients.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
   <section class="sec"><div class="wrap"><h2 class="h1" style="max-width:20ch">Have a place you want seen?</h2><div class="btns"><a class="btn" href="contact.html">Get in touch</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div></div></section>`,
 
   work: () => `<section class="sec"><div class="wrap"><h1 class="h1">Work</h1><p class="lead" style="margin:.8rem 0 2rem">Landscape, travel, night and editorial photography. Tap any image to view it large.</p>
@@ -58,15 +59,15 @@ const pages = {
   videos: () => `<section class="sec"><div class="wrap"><h1 class="h1">Videos</h1><p class="lead" style="margin:.8rem 0 2.4rem">Expedition films, behind-the-scenes and showreels.</p><div class="vids vids--feat">${videos.map(vidCard).join('')}</div>
     <p class="note">Videos load from YouTube (privacy-enhanced mode) only when you press play, so this page stays light and fast.</p></div></section>`,
 
-  about: () => `<section class="sec"><div class="wrap two"><figure class="about__fig ph">${img(intro.image, '', '340px')}</figure><div><h1 class="h1">About</h1><p class="lead" style="margin-top:1rem">${esc(intro.text)}</p>
+  about: () => `<section class="sec"><div class="wrap two"><figure class="about__fig"><div class="mat"><div class="ph" style="aspect-ratio:4/5">${img(intro.image, '', '340px')}</div></div></figure><div><h1 class="h1">About</h1><p class="lead" style="margin-top:1rem">${esc(intro.text)}</p>
     <p style="margin-top:1rem;max-width:56ch;color:var(--mute)">I grew up on a fishing island above the Arctic Circle, where winter light lasts an hour and summer light never ends. Photography began as a way to understand it. Today I travel to places that make me stand still, and make pictures meant to be printed large and lived with.</p>
     <div class="facts">${intro.facts.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></div></section>
   <section class="sec"><div class="wrap two"><h2 class="h2">Skills</h2><ul class="list">${skills.map(([t, d]) => `<li class="rv"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ul></div></section>
   <section class="sec"><div class="wrap"><h2 class="h2" style="margin-bottom:1.6rem">Type of work I do</h2><div class="svc">${services.map(s => `<article class="rv"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${s.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></div></section>
   <section class="sec"><div class="wrap"><h2 class="h1" style="max-width:20ch">Let’s talk about your shoot.</h2><div class="btns"><a class="btn" href="contact.html">Contact me</a><a class="btn btn--wa" href="${WA}" target="_blank" rel="noopener">WhatsApp</a></div></div></section>`,
 
-  clients: () => `<section class="sec"><div class="wrap"><h1 class="h1">Clients</h1><p class="lead" style="margin:.8rem 0 2rem">Brands, magazines and tourism boards I have worked with.</p><ul class="clients">${clients.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
-  <section class="sec"><div class="wrap">${sectionHead('Client work')}<div class="cw">${work.map(w => `<a class="rv" href="client.html?p=${w.slug}"><span class="ph" style="display:block">${img(w.cover, w.alt, '(min-width:760px) 50vw, 100vw')}</span><h3>${esc(w.title)}</h3><p>${esc(w.client)} · ${esc(w.type)} · ${esc(w.year)}</p></a>`).join('')}</div></div></section>
+  clients: () => `<section class="sec"><div class="wrap"><h1 class="h1">Clients</h1><p class="lead" style="margin:.8rem 0 2rem">Brands, magazines and tourism boards I have worked with.</p><ul class="roll">${clients.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
+  <section class="sec"><div class="wrap">${sectionHead('Client work')}<div class="cw">${work.map(w => `<a class="rv" href="client.html?p=${w.slug}"><span class="mat"><span class="ph" style="display:block;aspect-ratio:4/3">${img(w.cover, w.alt, '(min-width:760px) 50vw, 100vw')}</span></span><h3>${esc(w.title)}</h3><p>${esc(w.client)} · ${esc(w.type)} · ${esc(w.year)}</p></a>`).join('')}</div></div></section>
   <section class="sec"><div class="wrap">${sectionHead('Kind words')}<div class="quotes">${testimonials.map(t => `<figure class="rv"><blockquote class="quote">“${esc(t.q)}”</blockquote><p class="small">${esc(t.a)} · sample testimonial</p></figure>`).join('')}</div></div></section>`,
 
   client: () => {
@@ -76,7 +77,7 @@ const pages = {
     document.title = `${w.title} — ${w.client} — ${site.name}`;
     return `<section class="sec"><div class="wrap"><p class="small"><a class="link" href="clients.html">Client work</a></p><h1 class="h1" style="margin-top:.8rem">${esc(w.title)}</h1><p class="lead" style="margin-top:.8rem">${esc(w.brief)}</p>
     <dl class="dl"><div><dt>Client</dt><dd>${esc(w.client)}</dd></div><div><dt>Location</dt><dd>${esc(w.place)}</dd></div><div><dt>Year</dt><dd>${esc(w.year)}</dd></div><div><dt>Type</dt><dd>${esc(w.type)}</dd></div></dl></div></section>
-    <section class="wrap stack">${w.images.map(([id, c], k) => `<figure class="rv"><button class="ph" style="display:block;width:100%;aspect-ratio:3/2" data-lbw="${k}" aria-label="Enlarge: ${esc(c)}">${img(id, c, '(min-width:1200px) 1100px, 100vw', k === 0)}</button><figcaption class="small" style="padding-top:8px">${esc(c)}</figcaption></figure>`).join('')}</section>
+    <section class="wrap stack">${w.images.map(([id, c], k) => `<figure class="rv"><button class="mat" style="display:block;width:100%" data-lbw="${k}" aria-label="Enlarge: ${esc(c)}"><span class="ph" style="display:block;aspect-ratio:3/2">${img(id, c, '(min-width:1200px) 1100px, 100vw', k === 0)}</span></button><figcaption class="plate" style="padding-top:10px"><span>Plate ${ROMAN[k]}</span><span>${esc(c)}</span></figcaption></figure>`).join('')}</section>
     <section class="sec"><div class="wrap two"><h2 class="h2">What I delivered</h2><div><ul class="svc" style="display:block">${w.did.map(d => `<li style="font-size:1rem;padding:8px 0;border-top:1px solid var(--line)">${esc(d)}</li>`).join('')}</ul><p style="margin-top:1.6rem" class="lead"><b style="color:var(--ink);font-weight:500">Result.</b> ${esc(w.result)}</p></div></div>
     <div class="wrap"><a class="next" href="client.html?p=${n.slug}"><span>Next: ${esc(n.title)}</span><span aria-hidden="true">→</span></a></div></section>`;
   },
