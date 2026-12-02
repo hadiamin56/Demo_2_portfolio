@@ -79,7 +79,7 @@ export function About() {
         <div className="grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
           <div className="max-w-[400px] rounded-[30px] bg-bg p-2"><div className="ph rounded-[23px]" style={{ aspectRatio: '4/5' }}><Img id={intro.image} alt={intro.alt} sizes="400px" /></div></div>
           <div>
-            <p className="max-w-[56ch] text-[1.1rem] leading-relaxed">{intro.text}</p>
+            <p className="max-w-[56ch] text-[1rem] leading-relaxed">{intro.text}</p>
             <p className="mt-4 max-w-[56ch] text-mute">I grew up on a fishing island above the Arctic Circle, where winter light lasts an hour and summer light never ends. Photography began as a way to understand it. Today I travel to places that make me stand still, and make pictures meant to be printed large and lived with.</p>
             <div className="mt-8 grid grid-cols-3 gap-3">{intro.facts.map(([a, b]) => <div key={b} className="rounded-[20px] bg-bg p-4"><b className="block text-[clamp(1.8rem,3vw,2.4rem)] font-medium tracking-[-.05em]">{a}</b><span className="text-[.78rem] text-mute">{b}</span></div>)}</div>
           </div>
@@ -102,7 +102,7 @@ export function Clients() {
   return (
     <>
       <Page title="Clients" lead="Brands, magazines and tourism boards I have worked with.">
-        <ul>{clients.map(c => <li key={c} className="border-t border-line py-3 text-[clamp(1.5rem,3vw,2.4rem)] font-medium tracking-[-.04em]">{c}</li>)}</ul>
+        <ul>{clients.map(c => <li key={c} className="border-t border-line py-3 text-[clamp(1.25rem,2.4vw,1.9rem)] font-medium tracking-[-.04em]">{c}</li>)}</ul>
       </Page>
       <section className="py-8"><Wrap>
         <SectionHead title="Client work" />

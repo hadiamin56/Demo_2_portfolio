@@ -26,14 +26,14 @@
 .is-colour .cut__hint{opacity:0}
 .hero3__l{position:absolute;z-index:5;left:clamp(18px,3.6vw,56px);bottom:clamp(18px,3.4vw,50px)}
 .hero3__l .mono{font-size:.62rem;color:#5d5a4d;margin-bottom:12px}
-.hero3__l h1{font:400 clamp(2.2rem,3.9vw,3.7rem)/1 var(--serif);letter-spacing:-.015em;color:var(--ink)}
+.hero3__l h1{font:400 clamp(1.9rem,3.2vw,3rem)/1 var(--serif);letter-spacing:-.015em;color:var(--ink)}
 .hero3__btns{display:flex;align-items:center;gap:10px;margin-top:20px}
 .cta{display:inline-flex;align-items:stretch;background:#fff;box-shadow:0 10px 26px -14px rgba(0,0,0,.35);transition:transform .3s var(--ease)}.cta:hover{transform:translateY(-2px)}
 .cta__ic{display:grid;place-items:center;width:42px;background:var(--ink);color:#fff}.cta:hover .cta__ic svg{translate:3px 0}.cta__ic svg{transition:translate .25s}
 .cta__t{display:flex;align-items:center;padding:0 clamp(18px,2.4vw,40px) 0 clamp(14px,1.6vw,26px);height:44px;font:500 .72rem var(--mono);letter-spacing:.04em}
 .roundwa{display:grid;place-items:center;width:44px;height:44px;background:var(--wa);color:#fff;transition:transform .3s var(--ease)}.roundwa:hover{transform:translateY(-2px)}.roundwa svg{width:22px;height:22px;fill:currentColor}
 .hero3__r{position:absolute;z-index:5;right:clamp(18px,3.6vw,56px);bottom:clamp(84px,9vw,100px);width:min(310px,26vw);color:#4c4a3f}
-.hero3__r p{font:400 clamp(.98rem,1.2vw,1.18rem)/1.28 var(--serif)}
+.hero3__r p{font:400 clamp(.9rem,1.05vw,1.05rem)/1.28 var(--serif)}
 .sig{display:block;font:400 clamp(2.8rem,4.6vw,4.4rem)/1 var(--script);color:var(--ink);margin-top:8px;margin-left:6px;transform:rotate(-4deg)}
 .pause{position:absolute;z-index:6;left:50%;bottom:14px;translate:-50% 0;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px 0 11px;border-radius:99px;background:rgba(26,25,23,.78);color:#fff;font:500 .6rem var(--mono);letter-spacing:.06em;backdrop-filter:blur(6px)}
 .pause__i{display:flex;gap:2px}.pause__i i{width:2px;height:9px;background:#fff}.pause.is-p .pause__i i:first-child{width:0;height:0;background:none;border-left:7px solid #fff;border-block:4.5px solid transparent}.pause.is-p .pause__i i:last-child{display:none}

@@ -18,8 +18,9 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-bg font-sans text-[15px] leading-relaxed text-ink antialiased; letter-spacing: -.005em; overflow-x: clip; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: 14.4px; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 767px) { html { font-size: 14px; } body { overscroll-behavior-y: none; } }
+  body { @apply bg-bg font-sans text-[1rem] leading-relaxed text-ink antialiased; letter-spacing: -.005em; overflow-x: clip; }
   ::selection { background: var(--color-blue); color: #fff; }
   img { max-width: 100%; display: block; }
   button { cursor: pointer; }
@@ -39,8 +40,8 @@
   .pill-link { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-[.82rem] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white; }
   .eyebrow { @apply font-mono text-[.7rem] font-medium uppercase tracking-[.14em] text-blue; }
   .panel { @apply mx-2 my-2 rounded-panel px-0 py-10 sm:mx-3 md:py-16; }
-  .h-xl { @apply font-medium tracking-[-.04em] leading-[.98]; font-size: clamp(2.2rem, 4.6vw, 3.9rem); }
-  .h-lg { @apply font-medium tracking-[-.035em] leading-[1.02]; font-size: clamp(1.9rem, 3.4vw, 3rem); }
+  .h-xl { @apply font-medium tracking-[-.04em] leading-[.98]; font-size: clamp(1.9rem, 3.8vw, 3.1rem); }
+  .h-lg { @apply font-medium tracking-[-.035em] leading-[1.02]; font-size: clamp(1.6rem, 2.7vw, 2.3rem); }
 }
 
 @keyframes shimmer { to { background-position: -200% 0; } }
@@ -77,3 +78,22 @@
 .marquee { animation: marq 42s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 @keyframes marq { to { transform: translateX(-50%); } }
+
+/* ===== Android-app feel on phones ===== */
+@keyframes pagein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-in { animation: pagein .38s var(--ease-out-expo) both; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+.btn, .pill-link, button, a { touch-action: manipulation; }
+.btn:active, .pill-link:active, .bn a:active { transform: scale(.96); }
+@media (max-width: 767px) {
+  main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .panel, main > section { scroll-margin-top: 70px; }
+  .hscroll { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -20px; padding: 2px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll > * { flex: 0 0 82%; scroll-snap-align: center; min-width: 0; }
+  .hscroll.hs-sm > * { flex-basis: 70%; }
+  .hero3 { height: clamp(540px, calc(100svh - 150px), 740px) !important; }
+  .pause { left: auto !important; right: 14px; bottom: 18px !important; translate: 0 0 !important; }
+  .hero3__l h1, .hero3__l .mono { text-shadow: 0 0 12px #fff, 0 0 3px #fff; }
+  .hero3__l h1 { font-size: clamp(1.8rem, 7.4vw, 2.3rem) !important; }
+}

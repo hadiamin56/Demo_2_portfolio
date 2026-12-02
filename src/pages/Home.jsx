@@ -23,7 +23,7 @@ function Stats() {
     <section aria-label="At a glance" className="mx-2 grid grid-cols-2 gap-3 sm:mx-3 md:grid-cols-4">
       {stats.map(([a, b], i) => (
         <Reveal key={b} delay={i * 70} className={`rounded-[24px] p-5 md:p-7 ${i === 0 ? 'bg-blue text-white' : 'bg-white'}`}>
-          <b className="block font-medium leading-none tracking-[-.06em]" style={{ fontSize: 'clamp(2.4rem,5vw,4rem)' }}>{a}</b>
+          <b className="block font-medium leading-none tracking-[-.06em]" style={{ fontSize: 'clamp(1.9rem,3.8vw,3rem)' }}>{a}</b>
           <span className={`mt-3 block text-[.8rem] font-medium ${i === 0 ? 'text-white/85' : 'text-mute'}`}>{b}</span>
         </Reveal>
       ))}
@@ -44,7 +44,7 @@ function About() {
         <Reveal>
           <p className="eyebrow flex flex-wrap gap-x-3">{site.role} <span className="text-mute">· {site.location}</span></p>
           <h2 className="h-xl mt-4" dangerouslySetInnerHTML={{ __html: intro.line.replace(/\*(.+?)\*/g, '<em class="not-italic text-blue">$1</em>') }} />
-          <p className="mt-5 max-w-[56ch] text-[1.02rem] leading-relaxed text-mute">{intro.text}</p>
+          <p className="mt-5 max-w-[56ch] text-[.95rem] leading-relaxed text-mute">{intro.text}</p>
           <p className="mt-3 max-w-[56ch] text-mute">I grew up on a fishing island above the Arctic Circle, where winter light lasts an hour and summer light never ends. Photography began as a way to understand it. Today I travel to places that make me stand still.</p>
           <ul className="mt-6 flex flex-wrap gap-2">{skills.map(s => <li key={s[0]} className="rounded-full bg-bg px-3.5 py-2 text-[.78rem] font-medium transition-colors hover:bg-tint hover:text-blue">{s[0]}</li>)}</ul>
           <div className="mt-7 flex flex-wrap gap-3"><Link className="btn" to="/about">More about me</Link><a className="btn btn-wa" href={WA} target="_blank" rel="noopener noreferrer"><WaIcon /> WhatsApp me</a></div>
@@ -89,14 +89,14 @@ function Services() {
     <section className="py-8 md:py-12">
       <Wrap>
         <SectionHead title="What I do" to="/about" label="Full details" />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+        <div className="hscroll grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
           {services.map((s, i) => (
             <Reveal as="article" key={s.t} delay={i * 80} className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[28px] bg-ink text-white lg:min-h-[320px] ${span[i]}`}>
               <div className="ph absolute inset-0 animate-none!"><Img id={photos[imgs[i]].id} sizes="(min-width:1060px) 25vw, (min-width:640px) 50vw, 100vw" className="group-hover:scale-105" /></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0e]/90 via-[#0a0a0e]/40 to-[#0a0a0e]/5" />
               <span className="absolute left-4 top-4 rounded-full bg-white/20 px-3 py-1.5 font-mono text-[.7rem] backdrop-blur-md">0{i + 1}</span>
               <div className="relative p-5 md:p-7">
-                <h3 className={`font-medium leading-[1.05] tracking-[-.035em] ${i === 0 ? 'text-[clamp(1.9rem,3vw,2.8rem)]' : 'text-[clamp(1.4rem,2vw,1.8rem)]'}`}>{s.t}</h3>
+                <h3 className={`font-medium leading-[1.05] tracking-[-.035em] ${i === 0 ? 'text-[clamp(1.6rem,2.4vw,2.2rem)]' : 'text-[clamp(1.2rem,1.6vw,1.45rem)]'}`}>{s.t}</h3>
                 <p className="mb-3 mt-2 max-w-[38ch] text-[.92rem] text-white/80">{s.d}</p>
                 {(i === 0 || i === 3) && <ul className="flex flex-wrap gap-1.5">{s.pts.map(x => <li key={x} className="rounded-full bg-white/15 px-2.5 py-1 text-[.7rem] font-medium backdrop-blur-md">{x}</li>)}</ul>}
               </div>
@@ -113,11 +113,11 @@ function Process() {
     <Panel className="bg-white">
       <Wrap>
         <SectionHead title="How we work together" />
-        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="hscroll hs-sm grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {process.map(([t, d], i) => (
             <Reveal as="li" key={t} delay={i * 80} className="rounded-[24px] bg-bg p-5 md:p-7">
               <span className="mb-5 grid size-11 place-items-center rounded-full bg-blue font-mono text-[.85rem] font-medium text-white">0{i + 1}</span>
-              <h3 className="text-[1.6rem] font-medium tracking-[-.035em]">{t}</h3>
+              <h3 className="text-[1.3rem] font-medium tracking-[-.035em]">{t}</h3>
               <p className="mt-2 text-[.92rem] text-mute">{d}</p>
             </Reveal>
           ))}
@@ -132,7 +132,7 @@ function Projects() {
     <section className="py-8 md:py-12">
       <Wrap>
         <SectionHead title="Client projects" to="/clients" label="All client work" />
-        <div className="grid gap-x-3 gap-y-10 md:grid-cols-2">
+        <div className="hscroll grid gap-x-3 gap-y-10 md:grid-cols-2">
           {work.map((w, i) => (
             <Reveal key={w.slug} delay={(i % 2) * 90}>
               <Link to={`/client/${w.slug}`} className="group block">
@@ -143,7 +143,7 @@ function Projects() {
                 <span className="mt-4 flex flex-wrap gap-1.5 text-[.72rem] font-medium text-mute">
                   {[w.type, w.year, w.place].map((t, k) => <i key={t} className={`rounded-full px-3 py-1 not-italic ${k === 0 ? 'bg-tint text-blue' : 'bg-white'}`}>{t}</i>)}
                 </span>
-                <h3 className="mt-3 text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium leading-[1.05] tracking-[-.035em]">{w.title}</h3>
+                <h3 className="mt-3 text-[clamp(1.35rem,1.9vw,1.8rem)] font-medium leading-[1.05] tracking-[-.035em]">{w.title}</h3>
                 <p className="text-mute">{w.client}</p>
                 <span className="mt-2 inline-block text-[.84rem] font-medium text-blue transition-transform group-hover:translate-x-1">View project ↗</span>
               </Link>
@@ -188,13 +188,13 @@ function Trusted() {
       <Wrap>
         <SectionHead title="Trusted by" to="/clients" label="Client work" />
         <div className="overflow-hidden rounded-full bg-white py-5" aria-label="Clients">
-          <div className="marquee flex w-max gap-10 font-medium tracking-[-.04em]" style={{ fontSize: 'clamp(1.3rem,2.4vw,1.9rem)' }}>{items.map((c, i) => <span key={i} className="flex items-center gap-10">{c}<i className="not-italic text-blue">✦</i></span>)}</div>
+          <div className="marquee flex w-max gap-10 font-medium tracking-[-.04em]" style={{ fontSize: 'clamp(1.1rem,1.9vw,1.5rem)' }}>{items.map((c, i) => <span key={i} className="flex items-center gap-10">{c}<i className="not-italic text-blue">✦</i></span>)}</div>
         </div>
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
+        <div className="hscroll mt-3 grid gap-3 md:grid-cols-2">
           {testimonials.map((t, i) => (
             <Reveal as="figure" key={t.a} delay={i * 90} className={`rounded-[28px] p-6 md:p-9 ${i === 1 ? 'bg-ink text-white' : 'bg-white'}`}>
               <span className="text-5xl leading-none text-blue" aria-hidden="true">“</span>
-              <blockquote className="mt-1 text-[clamp(1.2rem,1.9vw,1.6rem)] font-medium leading-snug tracking-[-.025em]">{t.q}</blockquote>
+              <blockquote className="mt-1 text-[clamp(1.05rem,1.5vw,1.3rem)] font-medium leading-snug tracking-[-.025em]">{t.q}</blockquote>
               <figcaption className="mt-6 flex items-center gap-3 text-[.85rem]"><i className={`grid size-9 place-items-center rounded-full font-medium not-italic text-white ${i === 1 ? 'bg-blue' : 'bg-ink'}`} aria-hidden="true">{t.a[0]}</i><span>{t.a}<br /><small className={i === 1 ? 'text-white/60' : 'text-mute'}>sample testimonial</small></span></figcaption>
             </Reveal>
           ))}
@@ -209,12 +209,12 @@ function Packages() {
     <Panel className="bg-white">
       <Wrap>
         <SectionHead title="Packages" to="/contact" label="Ask for a quote" />
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="hscroll grid gap-3 md:grid-cols-3">
           {packages.map((k, i) => (
             <Reveal as="article" key={k.n} delay={i * 80} className={`relative flex flex-col rounded-[26px] p-6 md:p-8 ${k.hot ? 'bg-ink text-white' : 'bg-bg'}`}>
               {k.hot && <em className="absolute right-5 top-5 rounded-full bg-blue px-3 py-1 font-mono text-[.64rem] not-italic text-white">Most booked</em>}
-              <h3 className="text-[1.7rem] font-medium tracking-[-.035em]">{k.n}</h3>
-              <p className={`mt-1 text-[1.4rem] font-medium tracking-[-.03em] ${k.hot ? 'text-blue2' : 'text-blue'}`}>{k.p}</p>
+              <h3 className="text-[1.4rem] font-medium tracking-[-.035em]">{k.n}</h3>
+              <p className={`mt-1 text-[1.2rem] font-medium tracking-[-.03em] ${k.hot ? 'text-blue2' : 'text-blue'}`}>{k.p}</p>
               <p className={`mt-1 ${k.hot ? 'text-white/70' : 'text-mute'}`}>{k.d}</p>
               <ul className="my-5 flex-1">{k.pts.map(x => <li key={x} className={`flex gap-2 border-t py-2.5 text-[.9rem] ${k.hot ? 'border-white/15' : 'border-line'}`}><span className="text-blue">✓</span>{x}</li>)}</ul>
               <Link className={`btn ${k.hot ? 'border-white! bg-white! text-ink! hover:border-blue! hover:bg-blue! hover:text-white!' : 'btn-ghost'}`} to="/contact">Enquire</Link>
@@ -250,7 +250,7 @@ function Faq() {
         <div><SectionHead title="Questions" /><p className="-mt-4 max-w-[34ch] text-mute">Can’t find your answer? Write or send a WhatsApp, I reply within two working days.</p></div>
         <div>{faqs.map(([q, a], i) => (
           <Reveal as="details" key={q} className="group mb-2 rounded-[20px] bg-bg px-5 open:bg-bg" open={i === 0}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.1rem] font-medium tracking-[-.02em] [&::-webkit-details-marker]:hidden">{q}<span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-lg transition-all group-open:rotate-45 group-open:bg-blue group-open:text-white">+</span></summary>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1rem] font-medium tracking-[-.02em] [&::-webkit-details-marker]:hidden">{q}<span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-lg transition-all group-open:rotate-45 group-open:bg-blue group-open:text-white">+</span></summary>
             <p className="pb-5 text-[.94rem] text-mute">{a}</p>
           </Reveal>))}</div>
       </Wrap>
@@ -263,7 +263,7 @@ function Cta() {
     <section className="mx-2 my-2 overflow-hidden rounded-panel bg-ink py-14 text-white sm:mx-3 md:py-20" style={{ backgroundImage: 'radial-gradient(60% 100% at 85% 0%, rgb(43 80 255 / .55), transparent 70%)' }}>
       <Wrap>
         <p className="font-mono text-[.72rem] uppercase tracking-[.14em] text-blue2">{site.hours}</p>
-        <h2 className="mt-3 max-w-[13ch] font-medium leading-[.95] tracking-[-.05em]" style={{ fontSize: 'clamp(2.6rem,6.4vw,5.4rem)' }}>Have a place you want <em className="not-italic text-blue2">seen?</em></h2>
+        <h2 className="mt-3 max-w-[13ch] font-medium leading-[.95] tracking-[-.05em]" style={{ fontSize: 'clamp(2.1rem,5vw,4.2rem)' }}>Have a place you want <em className="not-italic text-blue2">seen?</em></h2>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link className="btn border-white! bg-white! text-ink! hover:border-blue! hover:bg-blue! hover:text-white!" to="/contact">Get in touch</Link>
           <a className="btn border-white/30! bg-white/10! hover:border-wa! hover:bg-wa!" href={WA} target="_blank" rel="noopener noreferrer"><WaIcon /> WhatsApp</a>

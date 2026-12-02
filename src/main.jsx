@@ -6,3 +6,5 @@ import './index.css';
 
 const Router = import.meta.env.VITE_HASH ? HashRouter : BrowserRouter;
 createRoot(document.getElementById('root')).render(<StrictMode><Router><App /></Router></StrictMode>);
+
+if ('serviceWorker' in navigator && import.meta.env.PROD && !import.meta.env.VITE_HASH) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

@@ -1,0 +1,21 @@
+{
+  "name": "Ishfaq Ahmad — Photographer",
+  "short_name": "Ishfaq",
+  "description": "Landscape & travel photographer. Portfolio, films and enquiries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F0EC",
+  "theme_color": "#F1F0EC",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Work", "url": "/work" },
+    { "name": "Videos", "url": "/videos" },
+    { "name": "Contact", "url": "/contact" }
+  ]
+}

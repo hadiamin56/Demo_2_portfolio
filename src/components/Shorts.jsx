@@ -105,7 +105,7 @@ export default function Shorts() {
         <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow text-[#9db4ff]!">{n} Shorts</p>
-            <h2 className="mt-2 font-medium leading-[1.02] tracking-[-.04em]" style={{ fontSize: 'clamp(2rem,4.2vw,3.5rem)' }}>
+            <h2 className="mt-2 font-medium leading-[1.02] tracking-[-.04em]" style={{ fontSize: 'clamp(1.7rem,3.2vw,2.7rem)' }}>
               Films, <em className="shine-text not-italic">in motion</em>
             </h2>
           </div>
