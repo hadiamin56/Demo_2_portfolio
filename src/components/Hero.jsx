@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { hero, site, photos } from '../data.js';
-import { U, WA, WaIcon } from '../lib.jsx';
+import { hero, site, videos } from '../data.js';
+import { WA, WaIcon } from '../lib.jsx';
 
-const CARDS = [0, 4, 1, 6, 2, 7, 5, 8].map(n => ({ to: '/work', id: photos[n].id, t: photos[n].t, m: photos[n].cat, fy: photos[n].fy }));
+const CARDS = videos.map(v => ({ to: '/videos', yt: v.youtube, t: v.title, m: 'Short' }));
 
 export default function Hero() {
   const root = useRef(null), cyl = useRef(null), cutImg = useRef(null), colCanvas = useRef(null), pauseT = useRef(null);
@@ -134,7 +134,9 @@ export default function Hero() {
         {CARDS.map((c, i) => (
           <Link key={i} className="cc" to={c.to} aria-label={`${c.t} — ${c.m}`}>
             <span className="cc__in ph">
-              <img src={U(c.id, 640)} alt="" decoding="async" style={{ objectPosition: `50% ${c.fy ?? 50}%` }} onLoad={e => e.currentTarget.classList.add('ok')} />
+              <img className="ok" src={`https://i.ytimg.com/vi/${c.yt}/hqdefault.jpg`} alt="" referrerPolicy="no-referrer" onError={e => e.currentTarget.remove()} />
+              <iframe className="cc__v" title="" tabIndex={-1} aria-hidden="true" loading="lazy" allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin"
+                src={`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&loop=1&playlist=${c.yt}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3`} />
               <span className="cc__t"><i>{c.m}</i><b>{c.t}</b></span>
               <span className="cc__go" aria-hidden="true">↗</span>
             </span>
