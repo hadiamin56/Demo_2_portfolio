@@ -59,10 +59,10 @@ export const skills = [
 ];
 
 export const services = [
-  { t: 'Adventure films', d: 'Cinematic videos of treks, rides and mountain journeys across Kashmir.', pts: ['Gimbal-smooth footage', 'Colour graded', 'Reels and long form'] },
-  { t: 'Couple shoots', d: 'Relaxed, romantic films and photos of couples in meadows, lakes and snow.', pts: ['Location suggestions', 'Natural direction', 'Reel + photo set'] },
-  { t: 'Travel films', d: 'Destination stories for travellers, hotels and tourism brands.', pts: ['Storyboarded edits', 'Reels and Shorts', 'Brand collaborations'] },
-  { t: 'Pre-wedding & wedding shoots', d: 'Cinematic pre-wedding films and wedding coverage, shot to be rewatched for years.', pts: ['Teaser reel', 'Full cinematic film', 'Photo highlights'] }
+  { t: 'Adventure films', img: '1551632811-561732d1e306', alt: 'Trekkers walking a mountain trail toward snow peaks', d: 'Cinematic videos of treks, rides and mountain journeys across Kashmir.', pts: ['Gimbal-smooth footage', 'Colour graded', 'Reels and long form'] },
+  { t: 'Couple shoots', img: '1494774157365-9e04c6720e47', alt: 'Silhouette of a couple embracing at sunset', d: 'Relaxed, romantic films and photos of couples in meadows, lakes and snow.', pts: ['Location suggestions', 'Natural direction', 'Reel + photo set'] },
+  { t: 'Travel films', img: '1501555088652-021faa106b9b', alt: 'Traveller with a backpack walking through a green mountain valley', d: 'Destination stories for travellers, hotels and tourism brands.', pts: ['Storyboarded edits', 'Reels and Shorts', 'Brand collaborations'] },
+  { t: 'Pre-wedding & wedding shoots', img: '1537633552985-df8429e8048b', alt: 'Bride and groom embracing under a veil by the water', d: 'Cinematic pre-wedding films and wedding coverage, shot to be rewatched for years.', pts: ['Teaser reel', 'Full cinematic film', 'Photo highlights'] }
 ];
 
 export const clients = ['Terrain Magazine', 'Dolomiti Tourism Board', 'Fjellheim Outdoor', 'Nordlys Hotels', 'Aurora Air', 'Nordic Trails'];

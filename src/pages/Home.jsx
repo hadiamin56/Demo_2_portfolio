@@ -82,7 +82,6 @@ function Mosaic() {
 }
 
 function Services() {
-  const imgs = [0, 8, 1, 5];
   const span = ['lg:col-span-2 lg:row-span-2', '', '', 'lg:col-span-2'];
   return (
     <section className="py-8 md:py-12">
@@ -91,7 +90,7 @@ function Services() {
         <div className="hscroll grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
           {services.map((s, i) => (
             <Reveal as="article" key={s.t} delay={i * 80} className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[28px] bg-ink text-white lg:min-h-[320px] ${span[i]}`}>
-              <div className="ph absolute inset-0 animate-none!"><Img id={photos[imgs[i]].id} sizes="(min-width:1060px) 25vw, (min-width:640px) 50vw, 100vw" className="group-hover:scale-105" /></div>
+              <div className="ph absolute inset-0 animate-none!"><Img id={s.img} alt={s.alt} sizes="(min-width:1060px) 25vw, (min-width:640px) 50vw, 100vw" className={`group-hover:scale-105 ${i === 3 ? 'object-[50%_12%]' : ''}`} /></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0e]/90 via-[#0a0a0e]/40 to-[#0a0a0e]/5" />
               <span className="absolute left-4 top-4 rounded-full bg-white/20 px-3 py-1.5 font-mono text-[.7rem] backdrop-blur-md">0{i + 1}</span>
               <div className="relative p-5 md:p-7">
