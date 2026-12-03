@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
 import Shorts from '../components/Shorts.jsx';
@@ -77,24 +77,43 @@ function Mosaic() {
 }
 
 function Services() {
-  const span = ['lg:col-span-2 lg:row-span-2', '', '', 'lg:col-span-2'];
+  const [on, setOn] = useState(0);
   return (
     <section className="py-8 md:py-12">
       <Wrap>
         <SectionHead title="What I do" to="/about" label="Full details" />
-        <div className="hscroll grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-          {services.map((s, i) => (
-            <Reveal as="article" key={s.t} delay={i * 80} className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[28px] bg-ink text-white lg:min-h-[320px] ${span[i]}`}>
-              <div className="ph absolute inset-0 animate-none!"><Img id={s.img} alt={s.alt} sizes="(min-width:1060px) 25vw, (min-width:640px) 50vw, 100vw" className="group-hover:scale-105" style={{ objectPosition: `50% ${photos.find(p => p.id === s.img)?.fy ?? 50}%` }} /></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0e]/90 via-[#0a0a0e]/40 to-[#0a0a0e]/5" />
-              <span className="absolute left-4 top-4 rounded-full bg-white/20 px-3 py-1.5 font-mono text-[.7rem] backdrop-blur-md">0{i + 1}</span>
-              <div className="relative p-5 md:p-7">
-                <h3 className={`font-medium leading-[1.05] tracking-[-.035em] ${i === 0 ? 'text-[clamp(1.6rem,2.4vw,2.2rem)]' : 'text-[clamp(1.2rem,1.6vw,1.45rem)]'}`}>{s.t}</h3>
-                <p className="mb-3 mt-2 max-w-[38ch] text-[.92rem] text-white/80">{s.d}</p>
-                {(i === 0 || i === 3) && <ul className="flex flex-wrap gap-1.5">{s.pts.map(x => <li key={x} className="rounded-full bg-white/15 px-2.5 py-1 text-[.7rem] font-medium backdrop-blur-md">{x}</li>)}</ul>}
-              </div>
-            </Reveal>
-          ))}
+        <div className="flex h-[580px] flex-col gap-2 md:h-[500px] md:flex-row md:gap-3">
+          {services.map((s, i) => {
+            const open = on === i;
+            const fy = photos.find(p => p.id === s.img)?.fy ?? 50;
+            return (
+              <article key={s.t}
+                className={`relative min-h-0 min-w-0 cursor-pointer overflow-hidden rounded-[26px] bg-ink text-white transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'grow-[3.6]' : 'grow'} basis-0`}
+                onMouseEnter={() => matchMedia('(hover:hover)').matches && setOn(i)}>
+                <div role="button" tabIndex={0} aria-expanded={open} aria-label={s.t} className="absolute inset-0 z-10 outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-white"
+                  onClick={() => setOn(i)} onFocus={() => setOn(i)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOn(i))} />
+                <div className={`ph absolute inset-0 animate-none! transition-[transform,filter] duration-700 ${open ? 'scale-100 saturate-100' : 'scale-110 saturate-50'}`}>
+                  <Img id={s.img} alt={s.alt} sizes="(min-width:900px) 60vw, 100vw" style={{ objectPosition: `50% ${fy}%` }} />
+                </div>
+                <div className={`absolute inset-0 transition-opacity duration-700 ${open ? 'bg-gradient-to-t from-[#0a0a0e]/90 via-[#0a0a0e]/30 to-transparent' : 'bg-[#0a0a0e]/55'}`} />
+                {/* collapsed label */}
+                <div className={`pointer-events-none absolute inset-0 flex items-center gap-3 px-5 transition-opacity duration-300 md:flex-col md:justify-between md:px-0 md:py-6 ${open ? 'opacity-0' : 'opacity-100 delay-300'}`}>
+                  <span className="font-mono text-[.7rem] tracking-[.1em]">0{i + 1}</span>
+                  <b className="text-[1.05rem] font-medium tracking-[-.02em] md:[writing-mode:vertical-rl] md:rotate-180 md:text-[1.25rem]">{s.t}</b>
+                  <i className="not-italic text-[1.1rem] max-md:ml-auto md:hidden">+</i>
+                  <i className="hidden size-8 place-items-center rounded-full bg-white/20 not-italic backdrop-blur-md md:grid">+</i>
+                </div>
+                {/* expanded content */}
+                <div className={`absolute inset-x-0 bottom-0 z-20 p-5 transition-all duration-500 md:p-8 ${open ? 'translate-y-0 opacity-100 delay-300' : 'pointer-events-none translate-y-4 opacity-0'}`}>
+                  <span className="mb-3 inline-block rounded-full bg-white/20 px-3 py-1.5 font-mono text-[.7rem] backdrop-blur-md">0{i + 1} / 0{services.length}</span>
+                  <h3 className="text-[clamp(1.5rem,2.4vw,2.2rem)] font-medium leading-[1.05] tracking-[-.035em]">{s.t}</h3>
+                  <p className="mb-3 mt-2 max-w-[44ch] text-[.92rem] text-white/80">{s.d}</p>
+                  <ul className="mb-4 flex flex-wrap gap-1.5">{s.pts.map(x => <li key={x} className="rounded-full bg-white/15 px-2.5 py-1 text-[.7rem] font-medium backdrop-blur-md">{x}</li>)}</ul>
+                  <Link to="/contact" className="pill-link relative z-30 bg-white! text-ink!">Book this</Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Wrap>
     </section>
