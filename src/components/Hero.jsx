@@ -5,6 +5,34 @@ import { WA, WaIcon } from '../lib.jsx';
 
 const CARDS = videos.map(v => ({ to: '/videos', yt: v.youtube, t: v.title, m: 'Short' }));
 
+/* One carousel card: the thumbnail stays visible until YouTube reports the video is really playing. */
+function Card({ c }) {
+  const ifr = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const on = e => {
+      if (!ifr.current || e.source !== ifr.current.contentWindow) return;
+      let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch { return; } }
+      if (d && (d.event === 'onStateChange' ? d.info === 1 : d.event === 'infoDelivery' && d.info && d.info.playerState === 1)) setPlaying(true);
+    };
+    addEventListener('message', on);
+    const t = setTimeout(() => setPlaying(true), 9000);   /* never leave the card on a still forever */
+    return () => { removeEventListener('message', on); clearTimeout(t); };
+  }, []);
+  const listen = () => ifr.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+  return (
+    <Link className="cc" to={c.to} aria-label={`${c.t} — ${c.m}`}>
+      <span className="cc__in ph">
+        <img className="ok cc__th" src={`https://i.ytimg.com/vi/${c.yt}/hqdefault.jpg`} alt="" referrerPolicy="no-referrer" onError={e => e.currentTarget.remove()} />
+        <iframe ref={ifr} className={`cc__v ${playing ? 'is-on' : ''}`} title="" tabIndex={-1} aria-hidden="true" loading="lazy" onLoad={listen} allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin"
+          src={`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&loop=1&playlist=${c.yt}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1`} />
+        <span className="cc__t"><i>{c.m}</i><b>{c.t}</b></span>
+        <span className="cc__go" aria-hidden="true">↗</span>
+      </span>
+    </Link>
+  );
+}
+
 export default function Hero() {
   const root = useRef(null), cyl = useRef(null), cutImg = useRef(null), colCanvas = useRef(null), pauseT = useRef(null);
   const [paused, setPausedState] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion:reduce)').matches);
@@ -132,15 +160,7 @@ export default function Hero() {
       </div>
       <div ref={cyl} className="cyl" aria-label="Selected work. Each card is a link.">
         {CARDS.map((c, i) => (
-          <Link key={i} className="cc" to={c.to} aria-label={`${c.t} — ${c.m}`}>
-            <span className="cc__in ph">
-              <img className="ok" src={`https://i.ytimg.com/vi/${c.yt}/hqdefault.jpg`} alt="" referrerPolicy="no-referrer" onError={e => e.currentTarget.remove()} />
-              <iframe className="cc__v" title="" tabIndex={-1} aria-hidden="true" loading="lazy" allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin"
-                src={`https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&mute=1&loop=1&playlist=${c.yt}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3`} />
-              <span className="cc__t"><i>{c.m}</i><b>{c.t}</b></span>
-              <span className="cc__go" aria-hidden="true">↗</span>
-            </span>
-          </Link>
+          <Card key={i} c={c} />
         ))}
       </div>
       <div className="hero3__glow" aria-hidden="true" />
