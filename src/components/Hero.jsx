@@ -27,7 +27,7 @@ export default function Hero() {
     const frame = t => {
       const dt = Math.min(64, t - last); last = t;
       if (vis) {
-        const W = cylEl.clientWidth, cw = cs[0].offsetWidth, step = cw * 1.16, total = step * cs.length, R = W * .78;
+        const W = cylEl.clientWidth, cw = cs[0].offsetWidth, step = Math.max(cw * 1.16, W * 1.2 / cs.length), total = step * cs.length, R = W * .78;
         if (!pausedRef.current) { speed += (target - speed) * Math.min(1, dt / 220); off -= dt * .045 * speed * (W / 1400 + .35); }
         else speed += (0 - speed) * Math.min(1, dt / 220);
         cylEl.style.perspectiveOrigin = `${50 + px * 6}% 50%`;
