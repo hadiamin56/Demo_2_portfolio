@@ -76,7 +76,7 @@ function Footer() {
           </div>
         </div>
         <p aria-hidden="true" className="mt-10 hidden border-t border-white/15 pt-6 font-semibold leading-none md:block tracking-[-.07em] text-white" style={{ fontSize: 'clamp(2.2rem,9vw,7rem)' }}>{site.name}</p>
-        <p className="mt-6 text-[.75rem] text-white/50">Demo website. Names, clients and testimonials are fictional placeholders. Photography via Unsplash.</p>
+        <p className="mt-6 text-[.75rem] text-white/50">Demo website. Names, clients and testimonials are fictional placeholders. Some sample sections use Unsplash photography.</p>
       </div>
     </footer>
   );

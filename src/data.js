@@ -22,21 +22,17 @@ export const intro = {
   facts: [['300K', 'Instagram followers'], ['2,101', 'posts & reels'], ['5M+', 'insights reach']]
 };
 
-/* Photos for the Work page (placeholders: replace with Ishfaq's own frames). cat: Landscape | Travel | Night | Editorial */
+/* Ishfaq's own frames from Kashmir. id 'local:' = file in public/img. cat: Couples | Travel | Groups */
 export const photos = [
-  { id: '1506905925346-21bda4d32df4', t: 'Above the cloud', place: 'Lofoten, Norway', cat: 'Landscape' },
-  { id: '1476514525535-07fb3b4ae5f1', t: 'Lake Braies', place: 'South Tyrol, Italy', cat: 'Travel' },
-  { id: '1519681393784-d120267933ba', t: 'Milky Way over the fjord', place: 'Svalbard, Norway', cat: 'Night' },
-  { id: '1500530855697-b586d89ba3ee', t: 'Road to nowhere', place: 'Utah, USA', cat: 'Travel' },
-  { id: '1469474968028-56623f02e42e', t: 'The summit alone', place: 'Carpathians, Romania', cat: 'Landscape' },
-  { id: '1501785888041-af3ef285b470', t: 'Turquoise shallows', place: 'Dolomites, Italy', cat: 'Travel' },
-  { id: '1470071459604-3b5ec3a7fe05', t: 'Highland morning', place: 'Isle of Skye, UK', cat: 'Landscape' },
-  { id: '1473445730015-841f29a9490b', t: 'Storm over the highway', place: 'Arizona, USA', cat: 'Landscape' },
-  { id: '1500462918059-b1a0cb512f1d', t: 'Neon corridor', place: 'Bangkok, Thailand', cat: 'Editorial' },
-  { id: '1493863641943-9b68992a8d07', t: 'Street, 6 pm', place: 'Chiang Mai, Thailand', cat: 'Editorial' },
-  { id: '1452587925148-ce544e77e70d', t: 'Field notes', place: 'Studio', cat: 'Editorial' },
-  { id: '1516035069371-29a1b244cc32', t: 'Kit for the cold', place: 'Studio', cat: 'Editorial' },
-  { id: '1518780664697-55e3ad937233', t: 'The red house', place: 'Faroe Islands', cat: 'Landscape' }
+  { id: 'local:work/saree', fy: 50, w: 1148, h: 2000, t: 'Windswept saree', place: 'Kashmir', cat: 'Couples' },
+  { id: 'local:work/umbrella', fy: 56, w: 1141, h: 2000, t: 'Under the umbrella', place: 'Kashmir', cat: 'Couples' },
+  { id: 'local:work/bridge', fy: 36, w: 1336, h: 2000, t: 'On the bridge', place: 'Kashmir', cat: 'Couples' },
+  { id: 'local:work/road', fy: 58, w: 1150, h: 2000, t: 'Sunlit stroll', place: 'Kashmir', cat: 'Couples' },
+  { id: 'local:work/snow-group', fy: 74, w: 1500, h: 2000, t: 'Snow-line friends', place: 'Kashmir', cat: 'Groups' },
+  { id: 'local:work/shikara', fy: 45, w: 1500, h: 2000, t: 'Golden hour on the water', place: 'Kashmir', cat: 'Travel' },
+  { id: 'local:work/tulip', fy: 50, w: 1500, h: 2000, t: 'Among the tulips', place: 'Kashmir', cat: 'Travel' },
+  { id: 'local:work/tulips-group', fy: 56, w: 1500, h: 2000, t: 'Tulip garden colours', place: 'Kashmir', cat: 'Groups' },
+  { id: 'local:work/meadow', fy: 55, w: 1125, h: 1500, t: 'Meadow in red', place: 'Kashmir', cat: 'Travel' }
 ];
 
 /* YouTube Shorts: each loads from YouTube only after the visitor presses play. Add a Short by adding its ID (the part after /shorts/). */
@@ -59,10 +55,10 @@ export const skills = [
 ];
 
 export const services = [
-  { t: 'Adventure films', img: '1551632811-561732d1e306', alt: 'Trekkers walking a mountain trail toward snow peaks', d: 'Cinematic videos of treks, rides and mountain journeys across Kashmir.', pts: ['Gimbal-smooth footage', 'Colour graded', 'Reels and long form'] },
-  { t: 'Couple shoots', img: '1494774157365-9e04c6720e47', alt: 'Silhouette of a couple embracing at sunset', d: 'Relaxed, romantic films and photos of couples in meadows, lakes and snow.', pts: ['Location suggestions', 'Natural direction', 'Reel + photo set'] },
-  { t: 'Travel films', img: '1501555088652-021faa106b9b', alt: 'Traveller with a backpack walking through a green mountain valley', d: 'Destination stories for travellers, hotels and tourism brands.', pts: ['Storyboarded edits', 'Reels and Shorts', 'Brand collaborations'] },
-  { t: 'Pre-wedding & wedding shoots', img: '1537633552985-df8429e8048b', alt: 'Bride and groom embracing under a veil by the water', d: 'Cinematic pre-wedding films and wedding coverage, shot to be rewatched for years.', pts: ['Teaser reel', 'Full cinematic film', 'Photo highlights'] }
+  { t: 'Adventure films', img: 'local:work/snow-group', alt: 'Friends posing on a Kashmir hillside with snow-capped peaks behind them', d: 'Cinematic videos of treks, rides and mountain journeys across Kashmir.', pts: ['Gimbal-smooth footage', 'Colour graded', 'Reels and long form'] },
+  { t: 'Couple shoots', img: 'local:work/umbrella', alt: 'A couple sharing a flower-print umbrella in the Kashmir drizzle', d: 'Relaxed, romantic films and photos of couples in meadows, lakes and snow.', pts: ['Location suggestions', 'Natural direction', 'Reel + photo set'] },
+  { t: 'Travel films', img: 'local:work/meadow', alt: 'Woman in a red dress standing in a flowering Kashmir meadow', d: 'Destination stories for travellers, hotels and tourism brands.', pts: ['Storyboarded edits', 'Reels and Shorts', 'Brand collaborations'] },
+  { t: 'Pre-wedding & wedding shoots', img: 'local:work/saree', alt: 'A couple in a green Kashmir meadow, her orange saree blowing in the wind', d: 'Cinematic pre-wedding films and wedding coverage, shot to be rewatched for years.', pts: ['Teaser reel', 'Full cinematic film', 'Photo highlights'] }
 ];
 
 export const clients = ['Terrain Magazine', 'Dolomiti Tourism Board', 'Fjellheim Outdoor', 'Nordlys Hotels', 'Aurora Air', 'Nordic Trails'];

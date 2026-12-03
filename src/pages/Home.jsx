@@ -55,26 +55,21 @@ function About() {
 
 function Mosaic() {
   const open = useLightbox();
-  const order = [0, 1, 8, 3, 5, 2, 4, 6, 7], list = order.map(n => photos[n]);
-  const ratio = ['4/5', '3/2', '1/1', '4/5', '3/2', '4/5', '1/1', '3/2', '4/5'];
   return (
     <Panel className="bg-ink text-white">
       <Wrap>
         <SectionHead title="Selected work" to="/work" label="See all photographs" tone="dark" />
         <div className="columns-2 gap-3 md:columns-3">
-          {order.map((n, k) => {
-            const p = photos[n];
-            return (
-              <Reveal key={n} delay={(k % 3) * 80} className="mb-3 break-inside-avoid">
-                <button className="group relative block w-full overflow-hidden rounded-[20px] text-left" onClick={e => open(list, k, e.currentTarget)} aria-label={`Enlarge: ${p.t}`}>
-                  <span className="ph block" style={{ aspectRatio: ratio[k] }}><Img id={p.id} alt={p.t} sizes="(min-width:900px) 33vw, 50vw" className="group-hover:scale-105" /></span>
-                  <span className="absolute inset-x-0 bottom-0 flex flex-col bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100">
-                    <b className="text-[.95rem] font-medium">{p.t}</b><span className="font-mono text-[.66rem] text-white/70">{p.place}</span>
-                  </span>
-                </button>
-              </Reveal>
-            );
-          })}
+          {photos.map((p, k) => (
+            <Reveal key={p.id} delay={(k % 3) * 80} className="mb-3 break-inside-avoid">
+              <button className="group relative block w-full overflow-hidden rounded-[20px] text-left" onClick={e => open(photos, k, e.currentTarget)} aria-label={`Enlarge: ${p.t}`}>
+                <span className="ph block" style={{ aspectRatio: `${p.w}/${p.h}` }}><Img id={p.id} alt={p.t} sizes="(min-width:900px) 33vw, 50vw" className="group-hover:scale-105" /></span>
+                <span className="absolute inset-x-0 bottom-0 flex flex-col bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100">
+                  <b className="text-[.95rem] font-medium">{p.t}</b><span className="font-mono text-[.66rem] text-white/70">{p.cat} · {p.place}</span>
+                </span>
+              </button>
+            </Reveal>
+          ))}
         </div>
       </Wrap>
     </Panel>
@@ -90,7 +85,7 @@ function Services() {
         <div className="hscroll grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
           {services.map((s, i) => (
             <Reveal as="article" key={s.t} delay={i * 80} className={`group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[28px] bg-ink text-white lg:min-h-[320px] ${span[i]}`}>
-              <div className="ph absolute inset-0 animate-none!"><Img id={s.img} alt={s.alt} sizes="(min-width:1060px) 25vw, (min-width:640px) 50vw, 100vw" className={`group-hover:scale-105 ${i === 3 ? 'object-[50%_12%]' : ''}`} /></div>
+              <div className="ph absolute inset-0 animate-none!"><Img id={s.img} alt={s.alt} sizes="(min-width:1060px) 25vw, (min-width:640px) 50vw, 100vw" className="group-hover:scale-105" style={{ objectPosition: `50% ${photos.find(p => p.id === s.img)?.fy ?? 50}%` }} /></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0e]/90 via-[#0a0a0e]/40 to-[#0a0a0e]/5" />
               <span className="absolute left-4 top-4 rounded-full bg-white/20 px-3 py-1.5 font-mono text-[.7rem] backdrop-blur-md">0{i + 1}</span>
               <div className="relative p-5 md:p-7">
@@ -170,7 +165,7 @@ function SkillsKit() {
           <ul className="grid gap-2 sm:grid-cols-2">{kit.map(([t, d]) => (
             <Reveal as="li" key={t} className="rounded-[18px] bg-bg px-4 py-4"><span className="block font-mono text-[.68rem] uppercase tracking-wider text-blue">{t}</span><b className="mt-1 block text-[1rem] font-medium tracking-[-.01em]">{d}</b></Reveal>))}</ul>
           <Reveal className="mt-6 rounded-[24px] bg-bg p-2">
-            <div className="ph rounded-[18px]" style={{ aspectRatio: '5/4' }}><Img id={photos[11].id} alt={photos[11].t} sizes="(min-width:900px) 36vw, 90vw" /></div>
+            <div className="ph rounded-[18px]" style={{ aspectRatio: '4/3' }}><Img id={photos[2].id} alt={photos[2].t} sizes="(min-width:900px) 36vw, 90vw" style={{ objectPosition: `50% ${photos[2].fy}%` }} /></div>
           </Reveal>
         </div>
       </Wrap>
@@ -229,9 +224,9 @@ function Instagram() {
     <section className="py-8 md:py-12">
       <Wrap><SectionHead title="On Instagram" to={site.social[0][1]} label={site.handle} /></Wrap>
       <div className="mx-2 grid grid-cols-3 gap-2.5 sm:mx-3 md:grid-cols-6">
-        {[3, 6, 2, 12, 5, 9].map(n => (
+        {[0, 5, 1, 6, 2, 8].map(n => (
           <a key={n} href={site.social[0][1]} target="_blank" rel="noopener noreferrer" aria-label={`${photos[n].t} on Instagram`} className="group relative block overflow-hidden rounded-[20px]">
-            <span className="ph block aspect-square"><Img id={photos[n].id} alt={photos[n].t} sizes="(min-width:900px) 17vw, 34vw" className="group-hover:scale-105" /></span>
+            <span className="ph block aspect-square"><Img id={photos[n].id} alt={photos[n].t} sizes="(min-width:900px) 17vw, 34vw" className="group-hover:scale-105" style={{ objectPosition: `50% ${photos[n].fy}%` }} /></span>
             <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-blue/60 text-xl text-white opacity-0 transition-opacity group-hover:opacity-100">♡ ↗</span>
           </a>
         ))}

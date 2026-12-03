@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { hero, site, work, photos } from '../data.js';
+import { hero, site, photos } from '../data.js';
 import { U, WA, WaIcon } from '../lib.jsx';
 
-const CARDS = [['w', 0], ['p', 2], ['w', 1], ['p', 8], ['w', 2], ['p', 12], ['w', 3], ['p', 9]].map(([k, n]) =>
-  k === 'w'
-    ? { to: `/client/${work[n].slug}`, id: work[n].cover, t: work[n].title, m: work[n].client }
-    : { to: '/work', id: photos[n].id, t: photos[n].t, m: photos[n].place });
+const CARDS = [0, 4, 1, 6, 2, 7, 5, 8].map(n => ({ to: '/work', id: photos[n].id, t: photos[n].t, m: photos[n].cat, fy: photos[n].fy }));
 
 export default function Hero() {
   const root = useRef(null), cyl = useRef(null), cutImg = useRef(null), colCanvas = useRef(null), pauseT = useRef(null);
@@ -137,7 +134,7 @@ export default function Hero() {
         {CARDS.map((c, i) => (
           <Link key={i} className="cc" to={c.to} aria-label={`${c.t} — ${c.m}`}>
             <span className="cc__in ph">
-              <img src={U(c.id, 640)} alt="" decoding="async" onLoad={e => e.currentTarget.classList.add('ok')} />
+              <img src={U(c.id, 640)} alt="" decoding="async" style={{ objectPosition: `50% ${c.fy ?? 50}%` }} onLoad={e => e.currentTarget.classList.add('ok')} />
               <span className="cc__t"><i>{c.m}</i><b>{c.t}</b></span>
               <span className="cc__go" aria-hidden="true">↗</span>
             </span>

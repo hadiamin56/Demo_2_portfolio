@@ -2,13 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { site } from './data.js';
 
-export const U = (id, w) => import.meta.env.VITE_LOCAL_IMG ? `${import.meta.env.BASE_URL}img/${id}.jpg` : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=72&w=${w}`;
+const BASE = import.meta.env.BASE_URL;
+const isLocal = id => id.startsWith('local:');
+const LW = [600, 1000, 1400];
+const localUrl = (id, w) => `${BASE}img/${id.slice(6)}-${LW.find(x => x >= w) || 1400}.webp`;
+export const U = (id, w) => isLocal(id) ? localUrl(id, w) : import.meta.env.VITE_LOCAL_IMG ? `${BASE}img/${id}.jpg` : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=72&w=${w}`;
 export const WA = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappHello)}`;
 export const telHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 /** Lazy, responsive Unsplash image that fades in once loaded. Fill its parent (.ph). */
-export function Img({ id, alt = '', sizes = '100vw', eager = false, className = '' }) {
+export function Img({ id, alt = '', sizes = '100vw', eager = false, className = '', style }) {
   const [ok, setOk] = useState(false);
   const ref = useRef(null);
   useEffect(() => { if (ref.current?.complete && ref.current.naturalWidth) setOk(true); }, []);
@@ -17,12 +21,13 @@ export function Img({ id, alt = '', sizes = '100vw', eager = false, className = 
       ref={ref}
       className={`${ok ? 'ok ' : ''}${className}`}
       src={U(id, 1000)}
-      srcSet={[480, 800, 1200, 1800].map(w => `${U(id, w)} ${w}w`).join(', ')}
+      srcSet={(isLocal(id) ? LW : [480, 800, 1200, 1800]).map(w => `${U(id, w)} ${w}w`).join(', ')}
       sizes={sizes}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
+      style={style}
       onLoad={() => setOk(true)}
     />
   );

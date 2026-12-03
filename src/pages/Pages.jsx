@@ -19,19 +19,18 @@ const Page = ({ title, lead, children }) => (
 export function Work() {
   useTitle('Work');
   const open = useLightbox(), [f, setF] = useState('All');
-  const cats = ['All', 'Landscape', 'Travel', 'Night', 'Editorial'];
+  const cats = ['All', ...new Set(photos.map(p => p.cat))];
   const list = photos.filter(p => f === 'All' || p.cat === f);
-  const ratio = ['4/5', '3/2', '4/5', '1/1', '3/4', '3/2'];
   return (
-    <Page title="Work" lead="Frames from Kashmir and beyond. Tap any image to view it large.">
+    <Page title="Work" lead="Couples, travel and friends, filmed and photographed across Kashmir. Tap any image to view it large.">
       <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter photographs">
         {cats.map(c => <button key={c} aria-pressed={f === c} onClick={() => setF(c)} className={`rounded-full border px-4 py-2 text-[.84rem] font-medium transition-colors ${f === c ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`}>{c}</button>)}
       </div>
       <div className="columns-1 gap-3 sm:columns-2 lg:columns-3">
         {list.map((p, i) => (
           <button key={p.id} className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-[22px] text-left" onClick={e => open(list, i, e.currentTarget)} aria-label={`Enlarge: ${p.t}`}>
-            <span className="ph block" style={{ aspectRatio: ratio[photos.indexOf(p) % ratio.length] }}><Img id={p.id} alt={p.t} sizes="(min-width:980px) 33vw, (min-width:560px) 50vw, 100vw" className="group-hover:scale-105" /></span>
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-white"><b className="block text-[.95rem] font-medium">{p.t}</b><span className="font-mono text-[.66rem] text-white/70">{p.place}</span></span>
+            <span className="ph block" style={{ aspectRatio: `${p.w}/${p.h}` }}><Img id={p.id} alt={p.t} sizes="(min-width:980px) 33vw, (min-width:560px) 50vw, 100vw" className="group-hover:scale-105" /></span>
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-white"><b className="block text-[.95rem] font-medium">{p.t}</b><span className="font-mono text-[.66rem] text-white/70">{p.cat} · {p.place}</span></span>
           </button>
         ))}
       </div>
