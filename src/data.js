@@ -132,9 +132,9 @@ export const kit = [
 ];
 
 export const packages = [
-  { n: 'Half day', p: 'from €650', d: 'One location, one story.', pts: ['Up to 4 hours on site', '20 graded images', 'Web licence, 12 months'] },
-  { n: 'Full day', p: 'from €1,150', d: 'The one most clients choose.', pts: ['Up to 10 hours on site', '45 graded images', 'Web and print licence', 'Selection in 48 hours'], hot: true },
-  { n: 'Campaign', p: 'Custom', d: 'Multi-day, multi-location.', pts: ['Scouting and planning', 'Photo and film options', 'Extended licensing', 'Producer on request'] }
+  { n: 'Half day', p: 'from ₹8,000', d: 'One location, one story.', pts: ['Up to 4 hours on site', '1 cinematic reel', '20 edited photos'] },
+  { n: 'Full day', p: 'from ₹15,000', d: 'The one most clients choose.', pts: ['Up to 10 hours on site', 'Cinematic film + 2 reels', '45 edited photos', 'Delivery in 48 hours'], hot: true },
+  { n: 'Pre-wedding / Campaign', p: 'Custom', d: 'Multi-day, multi-location.', pts: ['Scouting and planning', 'Teaser reel + full film', 'Photo highlights', 'Extra crew on request'] }
 ];
 
 export const faqs = [
