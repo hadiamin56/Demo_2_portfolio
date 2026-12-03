@@ -47,12 +47,13 @@ export const WaIcon = ({ size = 18 }) => (
 );
 
 export function SectionHead({ title, to, label, tone = 'light' }) {
+  const cls = `pill-link ${tone === 'dark' ? 'border-white/20! bg-white/10! text-white! hover:bg-white! hover:text-ink!' : ''}`;
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
       <h2 className="h-lg">{title}</h2>
       {to && (to.startsWith('http')
-        ? <a className={`pill-link ${tone === 'dark' ? 'border-white/20! bg-white/10! text-white! hover:bg-white! hover:text-ink!' : ''}`} href={to} target="_blank" rel="noopener noreferrer">{label} →</a>
-        : <Link className="pill-link" to={to}>{label} →</Link>)}
+        ? <a className={cls} href={to} target="_blank" rel="noopener noreferrer">{label} →</a>
+        : <Link className={cls} to={to}>{label} →</Link>)}
     </div>
   );
 }

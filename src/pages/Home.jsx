@@ -20,7 +20,7 @@ function Ticker() {
 
 function Stats() {
   return (
-    <section aria-label="At a glance" className="mx-2 grid grid-cols-2 gap-3 sm:mx-3 md:grid-cols-4">
+    <section aria-label="At a glance" className="mx-2 grid grid-cols-3 gap-3 sm:mx-3">
       {stats.map(([a, b], i) => (
         <Reveal key={b} delay={i * 70} className={`rounded-[24px] p-5 md:p-7 ${i === 0 ? 'bg-blue text-white' : 'bg-white'}`}>
           <b className="block font-medium leading-none tracking-[-.06em]" style={{ fontSize: 'clamp(1.9rem,3.8vw,3rem)' }}>{a}</b>
@@ -37,15 +37,14 @@ function About() {
       <Wrap className="grid items-center gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
         <Reveal as="figure" className="relative max-w-[440px]">
           <div className="rounded-[30px] bg-white p-2 shadow-[0_1px_2px_rgb(17_17_20/.05),0_24px_40px_-26px_rgb(17_17_20/.35)]">
-            <div className="ph rounded-[23px]" style={{ aspectRatio: '4/5' }}><Img id={intro.image} alt={intro.alt} sizes="(min-width:900px) 38vw, 90vw" /></div>
+            <div className="ph rounded-[23px]" style={{ aspectRatio: '1402/1753' }}><img className="ok" src={`${import.meta.env.BASE_URL}${intro.photo}`} alt={intro.alt} width="1402" height="1753" loading="lazy" decoding="async" /></div>
           </div>
-          <figcaption aria-hidden="true" className="absolute -right-2 bottom-7 flex items-baseline gap-2 rounded-full bg-white px-4 py-2.5 shadow-[0_14px_30px_-14px_rgb(17_17_20/.45)]"><b className="font-mono text-[.7rem] font-medium text-blue">Est.</b><span className="text-lg font-medium">2012</span></figcaption>
         </Reveal>
         <Reveal>
           <p className="eyebrow flex flex-wrap gap-x-3">{site.role} <span className="text-mute">· {site.location}</span></p>
           <h2 className="h-xl mt-4" dangerouslySetInnerHTML={{ __html: intro.line.replace(/\*(.+?)\*/g, '<em class="not-italic text-blue">$1</em>') }} />
           <p className="mt-5 max-w-[56ch] text-[.95rem] leading-relaxed text-mute">{intro.text}</p>
-          <p className="mt-3 max-w-[56ch] text-mute">I grew up on a fishing island above the Arctic Circle, where winter light lasts an hour and summer light never ends. Photography began as a way to understand it. Today I travel to places that make me stand still.</p>
+          <p className="mt-3 max-w-[56ch] text-mute">{intro.bio}</p>
           <ul className="mt-6 flex flex-wrap gap-2">{skills.map(s => <li key={s[0]} className="rounded-full bg-bg px-3.5 py-2 text-[.78rem] font-medium transition-colors hover:bg-tint hover:text-blue">{s[0]}</li>)}</ul>
           <div className="mt-7 flex flex-wrap gap-3"><Link className="btn" to="/about">More about me</Link><a className="btn btn-wa" href={WA} target="_blank" rel="noopener noreferrer"><WaIcon /> WhatsApp me</a></div>
         </Reveal>
@@ -161,11 +160,10 @@ function SkillsKit() {
       <Wrap className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHead title="Skills" />
-          <ul>{skills.map(([t, d, v]) => (
-            <Reveal as="li" key={t} className="py-3">
-              <div className="flex items-baseline justify-between"><b className="text-[1.05rem] font-medium tracking-[-.02em]">{t}</b><span className="font-mono text-[.78rem] text-blue">{v}%</span></div>
-              <i className="mt-2 block h-[7px] overflow-hidden rounded-full bg-bg"><i className="block h-full origin-left rounded-full bg-blue" style={{ width: `${v}%` }} /></i>
-              <p className="mt-1.5 text-[.85rem] text-mute">{d}</p>
+          <ul>{skills.map(([t, d], i) => (
+            <Reveal as="li" key={t} className="flex gap-4 border-t border-line py-4 first:border-t-0 first:pt-0">
+              <span className="font-mono text-[.72rem] text-blue">{String(i + 1).padStart(2, '0')}</span>
+              <div><b className="text-[1.02rem] font-medium tracking-[-.02em]">{t}</b><p className="mt-1 text-[.86rem] text-mute">{d}</p></div>
             </Reveal>))}</ul>
         </div>
         <div>
@@ -230,7 +228,7 @@ function Packages() {
 function Instagram() {
   return (
     <section className="py-8 md:py-12">
-      <Wrap><SectionHead title="On Instagram" to={site.social[0][1]} label={'@' + site.name.toLowerCase().replace(/\s+/g, '.')} /></Wrap>
+      <Wrap><SectionHead title="On Instagram" to={site.social[0][1]} label={site.handle} /></Wrap>
       <div className="mx-2 grid grid-cols-3 gap-2.5 sm:mx-3 md:grid-cols-6">
         {[3, 6, 2, 12, 5, 9].map(n => (
           <a key={n} href={site.social[0][1]} target="_blank" rel="noopener noreferrer" aria-label={`${photos[n].t} on Instagram`} className="group relative block overflow-hidden rounded-[20px]">

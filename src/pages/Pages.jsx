@@ -23,7 +23,7 @@ export function Work() {
   const list = photos.filter(p => f === 'All' || p.cat === f);
   const ratio = ['4/5', '3/2', '4/5', '1/1', '3/4', '3/2'];
   return (
-    <Page title="Work" lead="Landscape, travel, night and editorial photography. Tap any image to view it large.">
+    <Page title="Work" lead="Frames from Kashmir and beyond. Tap any image to view it large.">
       <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter photographs">
         {cats.map(c => <button key={c} aria-pressed={f === c} onClick={() => setF(c)} className={`rounded-full border px-4 py-2 text-[.84rem] font-medium transition-colors ${f === c ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'}`}>{c}</button>)}
       </div>
@@ -77,10 +77,10 @@ export function About() {
     <>
       <Page title="About">
         <div className="grid items-start gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
-          <div className="max-w-[400px] rounded-[30px] bg-bg p-2"><div className="ph rounded-[23px]" style={{ aspectRatio: '4/5' }}><Img id={intro.image} alt={intro.alt} sizes="400px" /></div></div>
+          <div className="max-w-[400px] rounded-[30px] bg-bg p-2"><div className="ph rounded-[23px]" style={{ aspectRatio: '1402/1753' }}><img className="ok" src={`${import.meta.env.BASE_URL}${intro.photo}`} alt={intro.alt} width="1402" height="1753" loading="lazy" decoding="async" /></div></div>
           <div>
             <p className="max-w-[56ch] text-[1rem] leading-relaxed">{intro.text}</p>
-            <p className="mt-4 max-w-[56ch] text-mute">I grew up on a fishing island above the Arctic Circle, where winter light lasts an hour and summer light never ends. Photography began as a way to understand it. Today I travel to places that make me stand still, and make pictures meant to be printed large and lived with.</p>
+            <p className="mt-4 max-w-[56ch] text-mute">{intro.bio}</p>
             <div className="mt-8 grid grid-cols-3 gap-3">{intro.facts.map(([a, b]) => <div key={b} className="rounded-[20px] bg-bg p-4"><b className="block text-[clamp(1.8rem,3vw,2.4rem)] font-medium tracking-[-.05em]">{a}</b><span className="text-[.78rem] text-mute">{b}</span></div>)}</div>
           </div>
         </div>

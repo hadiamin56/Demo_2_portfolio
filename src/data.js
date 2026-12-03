@@ -1,26 +1,28 @@
 /* ============ EDIT THIS FILE to change the whole website ============ */
 export const site = {
   name: 'Ishfaq Ahmad',
-  role: 'Landscape & Travel Photographer',
-  location: 'Tromsø, Norway',
-  email: 'hello@ishfaqahmad.example',
-  phone: '+47 900 00 000',
-  whatsapp: '4790000000',            // international format, digits only
-  whatsappHello: 'Hi Ishfaq, I found your website and would like to talk about a shoot.',
-  hours: 'Mon–Fri, 9:00–17:00 (CET)',
-  social: [['Instagram', 'https://www.instagram.com/'], ['Vimeo', 'https://vimeo.com/'], ['YouTube', 'https://www.youtube.com/']],
+  role: 'Cinematic Videography | Kashmir',
+  location: 'Kashmir, India',
+  email: 'hello@ishfaqahmad.example',  // placeholder: replace with a real address
+  phone: '+91 96226 35512',
+  whatsapp: '919622635512',            // international format, digits only (+91 assumed for India)
+  whatsappHello: 'Hi Ishfaq, I found your website and would like to book a shoot.',
+  hours: 'DM for bookings & collaborations',
+  handle: '@mahi.ishu.77',
+  social: [['Instagram', 'https://www.instagram.com/mahi.ishu.77/'], ['YouTube', 'https://www.youtube.com/@mahi.ishu.77'], ['Facebook', 'https://www.facebook.com/Ishuphotography77']],
   formEndpoint: '',                  // optional: Formspree/Basin URL to post the form directly
   nav: [['Home', 'index.html'], ['Work', 'work.html'], ['Videos', 'videos.html'], ['About', 'about.html'], ['Clients', 'clients.html'], ['Contact', 'contact.html']]
 };
 
 export const intro = {
-  line: 'I photograph mountains, coastlines and the *quiet hours* in between.',
-  text: 'Thirteen years of landscape and travel photography for outdoor brands, magazines and tourism boards across 40 countries. Based in northern Norway, available worldwide.',
-  image: '1470071459604-3b5ec3a7fe05', alt: 'Green highland cliffs under clouds at sunset',
-  facts: [['13', 'years shooting'], ['40+', 'countries'], ['120', 'published stories']]
+  line: 'I film Kashmir’s *mountains*, couples and journeys like cinema.',
+  text: 'Cinematic videographer and photographer from Kashmir, shooting adventure, couple, travel and pre-wedding films. A reel creator with a 300K Instagram community, available for bookings and collaborations.',
+  bio: 'Kashmir’s meadows, lakes and snow are my studio. I shoot with a gimbal-first, cinematic eye, so every reel, pre-wedding film and travel story feels like a short movie. Send me a DM for bookings and collaborations.',
+  photo: 'img/ishfaq-about.jpg', alt: 'Ishfaq Ahmad with his gimbal, Instagram 300K followers card',
+  facts: [['300K', 'Instagram followers'], ['2,101', 'posts & reels'], ['5M+', 'insights reach']]
 };
 
-/* Photos for the Work page. cat: Landscape | Travel | Night | Editorial */
+/* Photos for the Work page (placeholders: replace with Ishfaq's own frames). cat: Landscape | Travel | Night | Editorial */
 export const photos = [
   { id: '1506905925346-21bda4d32df4', t: 'Above the cloud', place: 'Lofoten, Norway', cat: 'Landscape' },
   { id: '1476514525535-07fb3b4ae5f1', t: 'Lake Braies', place: 'South Tyrol, Italy', cat: 'Travel' },
@@ -48,19 +50,19 @@ export const videos = [
 ];
 
 export const skills = [
-  ['Landscape photography', 'Light, weather and patience. Dawn starts and multi-day waits.', 96],
-  ['Long-exposure & night', 'Milky Way, aurora and blue-hour work, sharp and clean.', 92],
-  ['Large-format film', 'Medium and large format for fine-art print editions.', 84],
-  ['Colour & retouching', 'Natural grading and careful, honest retouching.', 90],
-  ['Drone (A2 licence)', 'Aerial stills and video, flown legally and safely.', 80],
-  ['Video & time-lapse', 'Short films, behind-the-scenes and time-lapse sequences.', 76]
+  ['Cinematic videography', 'Story-first films with smooth gimbal movement and a movie-like grade.'],
+  ['Reels & short-form', 'Reels and Shorts made to stop the scroll and hold attention.'],
+  ['Pre-wedding & couple films', 'Romantic, natural films of couples in Kashmir’s best locations.'],
+  ['Adventure & travel', 'Treks, rides and journeys filmed as they actually feel.'],
+  ['Colour grading', 'Clean, cinematic colour tuned to each location and light.'],
+  ['Photography', 'Portraits, couples and landscapes, delivered alongside the films.']
 ];
 
 export const services = [
-  { t: 'Commissioned shoots', d: 'Campaign and brand photography for outdoor, travel and hospitality clients.', pts: ['Location scouting', 'Shot list and planning', 'Usage licensing included'] },
-  { t: 'Editorial & magazines', d: 'Photo essays and travel stories, written and shot by one person.', pts: ['Photo essays', 'Written features', 'Illustrated maps'] },
-  { t: 'Fine-art prints', d: 'Limited-edition pigment prints on cotton rag, signed and numbered.', pts: ['Editions of 12', 'Framed or unframed', 'Worldwide shipping'] },
-  { t: 'Workshops', d: 'Small-group field workshops on light, patience and composition.', pts: ['Max. 6 guests', 'Lofoten & Dolomites', 'Beginner friendly'] }
+  { t: 'Adventure films', d: 'Cinematic videos of treks, rides and mountain journeys across Kashmir.', pts: ['Gimbal-smooth footage', 'Colour graded', 'Reels and long form'] },
+  { t: 'Couple shoots', d: 'Relaxed, romantic films and photos of couples in meadows, lakes and snow.', pts: ['Location suggestions', 'Natural direction', 'Reel + photo set'] },
+  { t: 'Travel films', d: 'Destination stories for travellers, hotels and tourism brands.', pts: ['Storyboarded edits', 'Reels and Shorts', 'Brand collaborations'] },
+  { t: 'Pre-wedding & wedding shoots', d: 'Cinematic pre-wedding films and wedding coverage, shot to be rewatched for years.', pts: ['Teaser reel', 'Full cinematic film', 'Photo highlights'] }
 ];
 
 export const clients = ['Terrain Magazine', 'Dolomiti Tourism Board', 'Fjellheim Outdoor', 'Nordlys Hotels', 'Aurora Air', 'Nordic Trails'];
@@ -101,17 +103,17 @@ export const work = [
 /* ---- Homepage content ---- */
 export const hero = {
   hello: "Hi, I'm Ishfaq",
-  title: ['Landscape & Travel', 'Photographer'],
-  cta: 'Start a project',
-  quote: 'I help brands, magazines and tourism boards show places the way they feel at 5 a.m., and make pictures meant to be printed large and lived with.',
+  title: ['Cinematic', 'Videography'],
+  cta: 'Book a shoot',
+  quote: 'Adventure, couple, travel and pre-wedding films from Kashmir, shot to feel like cinema and made to be rewatched.',
   sig: 'Ishfaq',
-  status: ['Taking on new projects', '5 spots'],
-  lives: ['Lives in', 'Tromsø, Norway']
+  status: ['Taking bookings', 'DM to book'],
+  lives: ['Based in', 'Kashmir']
 };
 
-export const ticker = ['Landscape', 'Travel', 'Night & aurora', 'Editorial', 'Fine-art prints', 'Campaigns', 'Workshops', 'Drone', 'Time-lapse', 'Large format'];
+export const ticker = ['Cinematic videography', 'Kashmir', 'Adventure', 'Couple shoots', 'Travel films', 'Pre-wedding', 'Wedding shoots', 'Reels', 'Gimbal shots', 'Colour grading'];
 
-export const stats = [['13', 'Years behind the lens'], ['40+', 'Countries photographed'], ['120', 'Stories published'], ['92%', 'Clients who book again']];
+export const stats = [['300K', 'Instagram followers'], ['2,101', 'Posts & reels shared'], ['5M+', 'Insights reach']];
 
 export const process = [
   ['Brief', 'A call or a message. We agree the story, the places, the deadline and how the pictures will be used.'],
@@ -121,12 +123,12 @@ export const process = [
 ];
 
 export const kit = [
-  ['Cameras', 'Medium-format and full-frame bodies'],
-  ['Glass', 'Ultra-wide to 200 mm, fast primes'],
-  ['Support', 'Carbon tripod, star tracker, sliders'],
-  ['Filters', 'ND and polariser sets, 100 mm system'],
-  ['Air', 'Sub-250 g drone, A2 licensed'],
-  ['Cold', 'Heated batteries, -30°C tested bag']
+  ['Camera', 'Cinema-ready mirrorless body'],
+  ['Gimbal', 'Smooth, flowing handheld movement'],
+  ['Glass', 'Wide to tele, fast primes'],
+  ['Audio', 'Clean ambient and voice sound'],
+  ['Edit', 'Cinematic grade and sound design'],
+  ['Cold', 'Gear ready for Kashmir’s snow and wind']
 ];
 
 export const packages = [
@@ -136,9 +138,9 @@ export const packages = [
 ];
 
 export const faqs = [
-  ['Do you travel?', 'Yes. About two thirds of my work is on location, in Norway and abroad. Travel is quoted at cost, with no mark-up.'],
+  ['Do you travel?', 'Yes. I am based in Kashmir and shoot across the valley and beyond. Travel is quoted at cost, with no mark-up.'],
   ['How quickly will I get the pictures?', 'A first selection within 48 hours and final graded files within a week, sooner for urgent editorial work.'],
   ['What about licensing?', 'Every quote states exactly where, how long and in what media the images can be used. Extensions are simple and priced up front.'],
-  ['Can I buy prints?', 'Yes. Limited editions of 12, printed on cotton rag, signed and numbered. Ask for the current list.'],
+  ['How do I book a shoot?', 'Send a DM on Instagram (@mahi.ishu.77), call or message on WhatsApp. Share the date, location and the kind of shoot, and I will reply with a plan and quote.'],
   ['What if the weather is bad?', 'It usually is, at first. I plan extra days and a plan B for every shoot, and I do not charge for waiting out a storm.']
 ];
